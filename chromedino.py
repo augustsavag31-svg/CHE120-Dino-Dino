@@ -209,14 +209,14 @@ def main():
     def score():
         global points, game_speed
         points += 1
-        if points % 100 == 0:
-            game_speed += 1
+        if points % 100 == 0:  #when score reaches 1 points (es)
+            game_speed += 1    #increase the game speed (es)
         current_time = datetime.datetime.now().hour
         with open("score.txt", "r") as f:
             score_ints = [int(x) for x in f.read().split()]  
             highscore = max(score_ints)
             if points > highscore:
-                highscore=points 
+                highscore=points    #sets highscore & overwrites as necessary (es)
             text = font.render("High Score: "+ str(highscore) + "  Points: " + str(points), True, FONT_COLOR)
         textRect = text.get_rect()
         textRect.center = (900, 40)
