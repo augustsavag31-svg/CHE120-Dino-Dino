@@ -280,6 +280,7 @@ def main():
                 obstacles.append(LargeCactus(LARGE_CACTUS))
             elif random.randint(0, 2) == 2:
                 obstacles.append(Bird(BIRD))
+        #adds random obstacles when there are none i think (es)
 
         for obstacle in obstacles:
             obstacle.draw(SCREEN)
