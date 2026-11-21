@@ -195,6 +195,8 @@ class Bird(Obstacle):
 #note that global allows a global variable to be accessed
 #from inside a function instead of the function making a
 #new local variable
+#the global variable can also be modified
+
 def main():
     global game_speed, x_pos_bg, y_pos_bg, points, obstacles
     #so this uses global variables(es)
@@ -216,7 +218,7 @@ def main():
 #main initializes variables and settings for game (es)
     def score():
         global points, game_speed
-        #again\ using variables from outside function (es)
+        #again using variables from outside function (es)
         points += 1
         if points % 100 == 0:  #when score reaches multiples of 100 (es)
             game_speed += 1    #increase the game speed (es)
@@ -233,29 +235,37 @@ def main():
 
     def background():
         global x_pos_bg, y_pos_bg
+        #using the global variables for 
+        #background position coordinates
+        #es
         image_width = BG.get_width()
         SCREEN.blit(BG, (x_pos_bg, y_pos_bg))
         SCREEN.blit(BG, (image_width + x_pos_bg, y_pos_bg))
+        #sets up background graphics (es)
         if x_pos_bg <= -image_width:
             SCREEN.blit(BG, (image_width + x_pos_bg, y_pos_bg))
             x_pos_bg = 0
         x_pos_bg -= game_speed
-
+#i don't really know what this does but i think maybe it
+#scrolls the background graphics by so it looks like 
+#the dino is running. can someone confirm? (es)
     def unpause():
         nonlocal pause, run
         pause = False
         run = True
-
+#function to unpause the game (es)
     def paused():
         nonlocal pause
         pause = True
         font = pygame.font.Font("freesansbold.ttf", 30)
+        #font settings (es)
         text = font.render("Game Paused, Press 'u' to Unpause", True, FONT_COLOR)
+        #displays paused message (es)
         textRect = text.get_rect()
         textRect.center = (SCREEN_WIDTH // 2, SCREEN_HEIGHT  // 3)
         SCREEN.blit(text, textRect)
         pygame.display.update()
-
+#function to pause the game (es)
         while pause:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -263,7 +273,7 @@ def main():
                     quit()
                 if event.type == pygame.KEYDOWN and event.key == pygame.K_u:
                     unpause()
-
+#allows game to quit or unpaused (es)
     while run:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
