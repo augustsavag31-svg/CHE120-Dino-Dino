@@ -192,21 +192,22 @@ class Bird(Obstacle):
         self.index += 1
 
 #es
-#note that global makes variable inside a function global
-#since they're usually local
-#ie the variable is able to be used outside the function
-#once it is global
+#note that global allows a global variable to be accessed
+#from inside a function instead of the function making a
+#new local variable
 def main():
     global game_speed, x_pos_bg, y_pos_bg, points, obstacles
-    #so now these variables are global (es)
+    #so this uses global variables(es)
     run = True
     #dino runs continuously (es)
     clock = pygame.time.Clock()
+    #using builtin functions to get a clock (es) ??
     player = Dinosaur()
     cloud = Cloud()
     game_speed = 20
     x_pos_bg = 0
     y_pos_bg = 380
+    #x and y positions of background (es)
     points = 0
     font = pygame.font.Font("freesansbold.ttf", 20)
     obstacles = []
@@ -215,6 +216,7 @@ def main():
 #main initializes variables and settings for game (es)
     def score():
         global points, game_speed
+        #again\ using variables from outside function (es)
         points += 1
         if points % 100 == 0:  #when score reaches multiples of 100 (es)
             game_speed += 1    #increase the game speed (es)
