@@ -191,10 +191,16 @@ class Bird(Obstacle):
         SCREEN.blit(self.image[self.index // 5], self.rect) #switches between bird images to create flying animation effect
         self.index += 1
 
-
+#es
+#note that global makes variable inside a function global
+#since they're usually local
+#ie the variable is able to be used outside the function
+#once it is global
 def main():
     global game_speed, x_pos_bg, y_pos_bg, points, obstacles
+    #so now these variables are global (es)
     run = True
+    #dino runs continuously (es)
     clock = pygame.time.Clock()
     player = Dinosaur()
     cloud = Cloud()
@@ -206,7 +212,7 @@ def main():
     obstacles = []
     death_count = 0
     pause = False
-
+#main initializes variables and settings for game (es)
     def score():
         global points, game_speed
         points += 1
