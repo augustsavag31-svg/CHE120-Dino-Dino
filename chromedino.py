@@ -164,14 +164,14 @@ class Obstacle:
 
 class SmallCactus(Obstacle):
     def __init__(self, image):
-        self.type = random.randint(0, 2)
+        self.type = random.randint(0, 2) #randomly selects one of the three catus images (AJ)
         super().__init__(image, self.type)
         self.rect.y = 325
 
 
 class LargeCactus(Obstacle):
     def __init__(self, image):
-        self.type = random.randint(0, 2)
+        self.type = random.randint(0, 2) #randomly selects one of the three catus images (AJ)
         super().__init__(image, self.type)
         self.rect.y = 300
 
@@ -182,13 +182,13 @@ class Bird(Obstacle):
     def __init__(self, image):
         self.type = 0
         super().__init__(image, self.type)
-        self.rect.y = random.choice(self.BIRD_HEIGHTS)
+        self.rect.y = random.choice(self.BIRD_HEIGHTS) #randomly chooses the height of the bird
         self.index = 0
 
     def draw(self, SCREEN):
         if self.index >= 9:
             self.index = 0
-        SCREEN.blit(self.image[self.index // 5], self.rect)
+        SCREEN.blit(self.image[self.index // 5], self.rect) #switches between bird images to create flying animation effect
         self.index += 1
 
 
