@@ -144,21 +144,22 @@ class Cloud:
     def draw(self, SCREEN):
         SCREEN.blit(self.image, (self.x, self.y))
 
-
+#AJ
+#This class contains code for obstacles such as cacti and birds
 class Obstacle:
     def __init__(self, image, type):
-        self.image = image
+        self.image = image #
         self.type = type
-        self.rect = self.image[self.type].get_rect()
-        self.rect.x = SCREEN_WIDTH
+        self.rect = self.image[self.type].get_rect() #creates a rectangle for collision detection (AJ)
+        self.rect.x = SCREEN_WIDTH #starts obstacle at the right side of the screen (AJ)
 
     def update(self):
-        self.rect.x -= game_speed
+        self.rect.x -= game_speed #moves obstacle to the left (AJ)
         if self.rect.x < -self.rect.width:
-            obstacles.pop()
+            obstacles.pop() #removes obstacles once they leave the screen(AJ)
 
     def draw(self, SCREEN):
-        SCREEN.blit(self.image[self.type], self.rect)
+        SCREEN.blit(self.image[self.type], self.rect) #displays obstacles at their current postion(AJ)
 
 
 class SmallCactus(Obstacle):
