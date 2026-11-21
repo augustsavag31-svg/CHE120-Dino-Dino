@@ -210,7 +210,7 @@ def main():
     def score():
         global points, game_speed
         points += 1
-        if points % 100 == 0:  #when score reaches 1 points (es)
+        if points % 100 == 0:  #when score reaches multiples of 100 (es)
             game_speed += 1    #increase the game speed (es)
         current_time = datetime.datetime.now().hour
         with open("score.txt", "r") as f:
@@ -219,8 +219,8 @@ def main():
             if points > highscore:
                 highscore=points    #sets highscore & overwrites as necessary (es)
             text = font.render("High Score: "+ str(highscore) + "  Points: " + str(points), True, FONT_COLOR)
-        textRect = text.get_rect()
-        textRect.center = (900, 40)
+        textRect = text.get_rect()  #makes text rectangle? (es)
+        textRect.center = (900, 40)  #centres text rectangle at (900, 40) (es)
         SCREEN.blit(text, textRect)
 
     def background():
