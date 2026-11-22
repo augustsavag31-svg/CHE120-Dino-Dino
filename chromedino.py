@@ -1,56 +1,96 @@
 # !/usr/bin/python
 # -*- coding: utf-8 -*-
+
+#imports the required libraries for the game to run (as)
+
+#datetime provides date and time functionality, primarily for how this game switches
+#the backround colour between a daytime and nightime appearance, based on the current time (as)
 import datetime
+#this makes it easier to locate files which are stored in the assets folder regardless
+#of the opperating system in use (as)
 import os
+#importing random allows elements of the game to be randomized, this is primarily used
+#for ensuring the map is unpredictible, with a different obstacle arrangement each time (as)
 import random
+#imports the treading module, threading allows multiple tasks to run independently, on seperate threads
+#chromedino uses a thread to launch the game menu indepentetly of the main programs flow (as)
 import threading
 
+#import the pygame library which provides the required functionality for graphics, sound
+#input, and game development (as)
 import pygame
 
+#initializes pygame before using them to prepare the systems required for the game to run (as)
 pygame.init()
 
 # Global Constants
 
-#AS?
+#this defines the game windows size in pixels, defining this as a constant makes it easy
+#to resize the game, if necessary (as)
+#sets the height of the game window in pixels (as)
 SCREEN_HEIGHT = 600
+#sets the width of the game window in pixels (as)
 SCREEN_WIDTH = 1100
+#creates the main game window using the provided dimensions, allows graphics to be
+#placed (drawn) onto the screen at coordinates relative to the windows pixels (as)
 SCREEN = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+#sets the title displayed in the windows title bar ro read "Chrome Dino Runner" (as)
 pygame.display.set_caption("Chrome Dino Runner")
 
+#loads and applies a custom window icon, rather than the default pygame icon (as)
 Ico = pygame.image.load("assets/DinoWallpaper.png")
 pygame.display.set_icon(Ico)
 
+#loads the two running images which will alternate to create a running animation
+#these are stored in a list so the code can easily change the animation by indexing (as)
 RUNNING = [
     pygame.image.load(os.path.join("assets/Dino", "DinoRun1.png")),
     pygame.image.load(os.path.join("assets/Dino", "DinoRun2.png")),
 ]
+#loads a single jumping image as the dinosaur is not animated while jumping (as)
 JUMPING = pygame.image.load(os.path.join("assets/Dino", "DinoJump.png"))
+
+#loads the two ducking images which will alternate to create an animation so the dinosaur appears to
+#be moving these are stored in a list so the code can easily form animation by indexing (as)
 DUCKING = [
     pygame.image.load(os.path.join("assets/Dino", "DinoDuck1.png")),
     pygame.image.load(os.path.join("assets/Dino", "DinoDuck2.png")),
 ]
 
+#loads three variations of the small cactus obstacle, there are multiple as to allow the game
+#to randomly select one of the images, as to create variety in the games appearance
+#once again stored in a list to allow for accessing the sprite via indexing (as)
 SMALL_CACTUS = [
     pygame.image.load(os.path.join("assets/Cactus", "SmallCactus1.png")),
     pygame.image.load(os.path.join("assets/Cactus", "SmallCactus2.png")),
     pygame.image.load(os.path.join("assets/Cactus", "SmallCactus3.png")),
 ]
+#same concept as for the small cacti, but with the large cactus images (as)
 LARGE_CACTUS = [
     pygame.image.load(os.path.join("assets/Cactus", "LargeCactus1.png")),
     pygame.image.load(os.path.join("assets/Cactus", "LargeCactus2.png")),
     pygame.image.load(os.path.join("assets/Cactus", "LargeCactus3.png")),
 ]
 
+#loads the two images used to represent birds in the game, once again, multiple images are
+#used to create the illusion of movement by the flapping of the birds wings, storing these
+#in a list allows the code to easily switch between image 1 and 2 using indexing (as)
 BIRD = [
     pygame.image.load(os.path.join("assets/Bird", "Bird1.png")),
     pygame.image.load(os.path.join("assets/Bird", "Bird2.png")),
 ]
 
+#loads the cloud image, only one as the clouds are not animated, these are used as decoration (as)
 CLOUD = pygame.image.load(os.path.join("assets/Other", "Cloud.png"))
 
+#loads the track (ground) image displayed beneath the dinosaur, this single image is repeatedly
+#drawn and moved to the left to create the illusion that the dinosaur is running forward
+#even though it remains at a constant horizontal position (as)
 BG = pygame.image.load(os.path.join("assets/Other", "Track.png"))
 
+#defines the default font colouring used for rendering text, a tuple is used to represent
+#RGB (red, green, blue), the current value will display as black (as)
 FONT_COLOR=(0,0,0)
 
 #AS
