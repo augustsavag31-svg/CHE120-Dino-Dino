@@ -54,76 +54,149 @@ BG = pygame.image.load(os.path.join("assets/Other", "Track.png"))
 FONT_COLOR=(0,0,0)
 
 #AS
+#this class contains the dinosaur, controlling running, jumping, and animation (as)
 class Dinosaur:
-
+    
+    #defines the default horizontal position of the dinosaur, it remains at a fixed
+    #x position while the obstacles move towards it (as)
     X_POS = 80
+    #defines the default verticle position of the dinosaur, this is applicable
+    #when the dinosaur is running on the ground (as)
     Y_POS = 310
+    #defines the verticle position for when the dinosaur is ducking (as)
     Y_POS_DUCK = 340
+    #defines the inital upwards velocity when the dinosaur jumps, which determines how high it jumps (as)
     JUMP_VEL = 8.5
-
+    
+    #uses the initializer __init__ to assign the dinosaur multiple attributes upon creation
+    #this is done so any dinosaur created in the game has the necessary information (as)
     def __init__(self):
+        #this stores the associated images sets for ducking, running, and jumping (as)
         self.duck_img = DUCKING
         self.run_img = RUNNING
         self.jump_img = JUMPING
-
-        self.dino_duck = False
-        self.dino_run = True
+        
+        #assigning each of the dinosaurs potential states true or false
+        #none of these should be true at the same time as the dinosaur cannot, for example
+        #duck and jump at the same time (as)
+        self.dino_duck = False 
+        #only state set to true as the dinosaur default is to be on the ground (running) (as)
+        self.dino_run = True 
         self.dino_jump = False
-
+        
+        #the step index is used to track the animation progress, allowing the code to switch 
+        #between DinoRun1 and DinoRun2 so the dinosaur appears to be running (as)
         self.step_index = 0
+        #current jump velocity strats at the default value, during a jump this value changes
+        #each frame in order to mimic gravity and create a smooth jumping motion (as)
         self.jump_vel = self.JUMP_VEL
+        #the game will start with the first frame of the dinosaurs running animation (as)
         self.image = self.run_img[0]
+        #creates a rectangle around the dinosaurs sprite, this will be used for positioning
+        #the dinosaur, as well as collision detection (as)
         self.dino_rect = self.image.get_rect()
+        #set the position equal to the dinosaur's initial position on the screen (as)
         self.dino_rect.x = self.X_POS
         self.dino_rect.y = self.Y_POS
-
+    
+    #update will update the data associated with the dinosaur every frame, it determines
+    #which movement behaviour should occur, updates the animation frmaes, as well as
+    #processing/executing user input through the keyboard (as)
     def update(self, userInput):
+        #the following three if statements are evaluated based on the dinosaurs current
+        #movement state, it executes the movement function which is correlated to said state (as)
+        #once again, only one of these may be true at once (as)
         if self.dino_duck:
             self.duck()
         if self.dino_run:
             self.run()
         if self.dino_jump:
             self.jump()
-
+        #resets the animation cycle after both frames have been displayed, allowing for a 
+        #simple, continuous, and looping animation while the dinosaur is running or jumping (as)
         if self.step_index >= 10:
             self.step_index = 0
 
+        #this statement will put the dinosaur into the jump state if the user presses either
+        #the up arrow key or the space bar, assuming the dinosaur is not already in a jump,
+        #this caveat is what prevents double jumping (as)
         if (userInput[pygame.K_UP] or userInput[pygame.K_SPACE]) and not self.dino_jump:
-            self.dino_duck = False
+            self.dino_duck = False #duck and run are false as only one may be true, which is now jump (as)
             self.dino_run = False
             self.dino_jump = True
+        #this statement will put the dinosaur into the duck state is the user presses the 
+        #down arrow key, once again with the caveat that the dinosaur is not jumping
+        #this is inorder to prevent using the down state to cut a jump short (as)
         elif userInput[pygame.K_DOWN] and not self.dino_jump:
             self.dino_duck = True
-            self.dino_run = False
+            self.dino_run = False #once again, only duck can be true (as)
             self.dino_jump = False
+        #if neither of the above statements are occuring, not in a jump or pressing the down arrow,
+        #then the dinosaur must be in the run state (as)
         elif not (self.dino_jump or userInput[pygame.K_DOWN]):
-            self.dino_duck = False
+            self.dino_duck = False #only run can be true (as)
             self.dino_run = True
             self.dino_jump = False
 
+    #handles animation and positioning for when the dinosaur is in the duck state (as)
     def duck(self):
+        #assigns the image to alternate betweeen the two ducking animation frames based on the current step
+        #the use of integer division ensures the animation appears smoother as each sprite
+        #is visible for more ticks
+        #this works becuase the step index resets at 10, and therefore the integer division will
+        #always result in 0 or 1, which are the indexes of the sprites DinoDuck1 and DinoDuck2
+        #in duck_img (as)
         self.image = self.duck_img[self.step_index // 5]
+        #sets the dinosaurs rectangle to match the dimentions of the current duck image (as)
         self.dino_rect = self.image.get_rect()
+        #the dinosaur remains at its default horizontal position (as)
         self.dino_rect.x = self.X_POS
+        #lowers the sprite to the previously defined verticle position for during the duck state (as)
         self.dino_rect.y = self.Y_POS_DUCK
+        #increases the step_index to allow the animation cycle to occur as previously described (as)
         self.step_index += 1
-
+    
+    #handles the animation and positioning for when the dinosuar is in the run state (as)
     def run(self):
+        #assigns the image to alternate betweeen the two running animation frames based on the current step
+        #the use of integer division ensures the animation appears smoother as each sprite
+        #is visible for more ticks
+        #this works becuase the step index resets at 10, and therefore the integer division will
+        #always result in 0 or 1, which are the indexes of the sprites DinoRun1 and DinoRun2
+        #in run_img (as)
         self.image = self.run_img[self.step_index // 5]
+        #sets the dinosaurs rectangle to match the dimentions of the current run image (as)
         self.dino_rect = self.image.get_rect()
+        #the dinosaur remains at its default horizontal position (as)
         self.dino_rect.x = self.X_POS
+        #the dinosaur is set to its default vertical position, which is on the ground (as)
         self.dino_rect.y = self.Y_POS
+        #increases the step_index to allow the animation cycle to occur as previously described (as)
         self.step_index += 1
 
+    #handles the animation and positioning for when the dinosaur is in the jump state
+    #this includes adjusting the dinosaur's vertical velocity to decrease as the jump occurs,
+    #creating a smooth arc (as)
     def jump(self):
+        #sets the dinosaur to appear as the jumping sprite
         self.image = self.jump_img
         if self.dino_jump:
+            #adjust the dinosaur's verticle position based on it's current velocity 
+            #positive velocity resulting in upwards displacement, negative velocity resulting
+            #in downwards displacement (as)
             self.dino_rect.y -= self.jump_vel * 4
+            #reduce the velocity slightly each jump to simulate gravity (as)
             self.jump_vel -= 0.8
+        #if the current jump velocity is less than the negative of the initial jump velocity,
+        #the dinosaur must be back on the ground, and therefore the jump values must be reset
+        #this will allowing the dinosaur to return the the run state because of update (as)
         if self.jump_vel < -self.JUMP_VEL:
             self.dino_jump = False
             self.jump_vel = self.JUMP_VEL
 
+    #this is how the dinosaur's sprite is placed into the visual representation presented
+    #to the user, it takes a copy of the current image and places it on the game screen
+    #according to the dinosaurs current position (as)
     def draw(self, SCREEN):
         SCREEN.blit(self.image, (self.dino_rect.x, self.dino_rect.y))
 
