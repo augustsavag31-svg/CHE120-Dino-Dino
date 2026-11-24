@@ -432,24 +432,39 @@ def main():
         clock.tick(30)
         pygame.display.update()
 
-
-def menu(death_count):
+# SR 
+# Displays game menu to display start screen when game is first opened 
+# ALSO displays restart screen after dino dies 
+def menu(death_count): 
     global points
+    #allows function to access 'points' variable from outside the function
     global FONT_COLOR
+    #font colour is changed depending on whether it is day or night
     run = True
     while run:
         current_time = datetime.datetime.now().hour
+        #Gets the current hour to check if it is daytime or nighttime 
+        #To depict color of game
         if 7 < current_time < 19:
+            #checks if the current time is between 7am and 7pm
             FONT_COLOR=(0,0,0)
+            #sets the text colour to black for daytime
             SCREEN.fill((255, 255, 255))
+            #sets the background to white (SR)
+            
         else:
             FONT_COLOR=(255,255,255)
-            SCREEN.fill((128, 128, 128))
+            #sets the text colour to white for nighttime
+            SCREEN.fill((128, 128, 128)) #sets the background to grey
         font = pygame.font.Font("freesansbold.ttf", 30)
+        #sets the font and size used for menu text
 
         if death_count == 0:
+            #checks if the game is being opened for the first time
             text = font.render("Press any Key to Start", True, FONT_COLOR)
         elif death_count > 0:
+            #if the player has already died, the restart menu
+            #is displayed instead
             text = font.render("Press any Key to Restart", True, FONT_COLOR)
             score = font.render("Your Score: " + str(points), True, FONT_COLOR)
             scoreRect = score.get_rect()
@@ -459,6 +474,8 @@ def menu(death_count):
             f.write(str(points) + "\n")
             f.close()
             with open("score.txt", "r") as f:
+                #opens the score file in append mode so new 
+                #scores can be added without deleting old ones (SR)
                 score = (
                     f.read()
                 )  # Read all file in case values are not on a single line
@@ -476,6 +493,8 @@ def menu(death_count):
         SCREEN.blit(RUNNING[0], (SCREEN_WIDTH // 2 - 20, SCREEN_HEIGHT // 2 - 140))
         pygame.display.update()
         for event in pygame.event.get():
+            #checks for events such as key presses or 
+            #attempts to close the game (SR)
             if event.type == pygame.QUIT:
                 run = False
                 pygame.display.quit()
@@ -484,6 +503,6 @@ def menu(death_count):
             if event.type == pygame.KEYDOWN:
                 main()
 
-
+# wtf? i come back to this one
 t1 = threading.Thread(target=menu(death_count=0), daemon=True)
 t1.start()
