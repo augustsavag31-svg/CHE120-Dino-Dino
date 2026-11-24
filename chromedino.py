@@ -260,49 +260,70 @@ class Cloud:
 #AJ
 #This class contains code for obstacles such as cacti and birds
 class Obstacle:
-    def __init__(self, image, type):
-        self.image = image #
-        self.type = type
-        self.rect = self.image[self.type].get_rect() #creates a rectangle for collision detection (AJ)
-        self.rect.x = SCREEN_WIDTH #starts obstacle at the right side of the screen (AJ)
-
+    def __init__(self, image, type): 
+        #store the obstacle images and selects which image to choose (AJ)
+        self.image = image 
+        self.type = type 
+        #creates a rectangle around the obstacle which is used for posistioning (AJ)
+        #Also detects collisions with the dinosaur (AJ)
+        self.rect = self.image[self.type].get_rect() 
+        #starts the obstacle at the right side of the screen
+        self.rect.x = SCREEN_WIDTH 
+        
+#updates the postion of the obstacle as the game runs (AJ)
     def update(self):
-        self.rect.x -= game_speed #moves obstacle to the left (AJ)
+        #moves obstacle to the left based on the current game speed (AJ)
+        self.rect.x -= game_speed 
+        #checks if the obstacle has completely moved off the screen (AJ)
         if self.rect.x < -self.rect.width:
-            obstacles.pop() #removes obstacles once they leave the screen(AJ)
-
+            #removes obstacles once they leave the screen(AJ)
+            obstacles.pop() 
+            
+#displays the obstacle at its current postion on the screen (AJ)
     def draw(self, SCREEN):
-        SCREEN.blit(self.image[self.type], self.rect) #displays obstacles at their current postion(AJ)
+        SCREEN.blit(self.image[self.type], self.rect) 
 
-
+#this class creates small catus obstacles using the Obstacle class (AJ)
 class SmallCactus(Obstacle):
     def __init__(self, image):
-        self.type = random.randint(0, 2) #randomly selects one of the three catus images (AJ)
+        self.type = random.randint(0, 2) 
+        #randomly selects one of the three small cactus images (AJ)
         super().__init__(image, self.type)
+        #sets vertical postion of the small cactus (AJ)
         self.rect.y = 325
 
-
+#this class creates large cactus obstacles using the Obstacle class (AJ)
 class LargeCactus(Obstacle):
     def __init__(self, image):
-        self.type = random.randint(0, 2) #randomly selects one of the three catus images (AJ)
+        self.type = random.randint(0, 2) 
+        #randomly selects one of the three large cactus images (AJ)
         super().__init__(image, self.type)
+        #sets vertical postion of the small cactus (AJ)
         self.rect.y = 300
 
-
+#this class creates bird obstacles and controls their animation (AJ)
 class Bird(Obstacle):
     BIRD_HEIGHTS = [250, 290, 320]
+    #defines three possible heights where birds can appear (AJ)
 
     def __init__(self, image):
         self.type = 0
+        #selects first bird image and uses the Obstacle class to set up the bird (AJ)
         super().__init__(image, self.type)
-        self.rect.y = random.choice(self.BIRD_HEIGHTS) #randomly chooses the height of the bird
-        self.index = 0
+        self.rect.y = random.choice(self.BIRD_HEIGHTS) 
+        #randomly choosesone of three heights for the bird (AJ)
+        self.index = 0 
+        #starts animation counter at 0
 
+#displays the bird and creates the flying animation (AJ)
     def draw(self, SCREEN):
         if self.index >= 9:
             self.index = 0
-        SCREEN.blit(self.image[self.index // 5], self.rect) #switches between bird images to create flying animation effect
+        #resets the counter so the animstion can repeat
+        SCREEN.blit(self.image[self.index // 5], self.rect) 
+        #switches between bird images to create flying animation effect
         self.index += 1
+        #increases the counter to continue the animation
 
 #es
 #note that global allows a global variable to be accessed
