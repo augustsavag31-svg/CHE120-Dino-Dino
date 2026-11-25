@@ -406,8 +406,9 @@ def main():
                     pygame.quit()
                     quit()
                 if event.type == pygame.KEYDOWN and event.key == pygame.K_u:
+                    #if u key is pressed unpause game
                     unpause()
-#allows game to quit or unpaused (es)
+#allows game to be quit or unpaused (es)
     while run:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -428,21 +429,30 @@ def main():
 
         if len(obstacles) == 0:
             if random.randint(0, 2) == 0:
+                #generates random number from 0-2 
+                #if the number generated is zero
                 obstacles.append(SmallCactus(SMALL_CACTUS))
+                #create a small cactus
             elif random.randint(0, 2) == 1:
+                #if the number generated is 1
                 obstacles.append(LargeCactus(LARGE_CACTUS))
+                #create a large cactus
             elif random.randint(0, 2) == 2:
+                #if the number generated is 2
                 obstacles.append(Bird(BIRD))
+                #create a bird
         #adds random obstacles when there are none i think (es)
 
         for obstacle in obstacles:
             obstacle.draw(SCREEN)
             obstacle.update()
             if player.dino_rect.colliderect(obstacle.rect):
+                #if dino hits obstacle
                 pygame.time.delay(2000)
                 death_count += 1
+                #adds 1 to death count
                 menu(death_count)
-
+                #dies
         background()
 
         cloud.draw(SCREEN)
