@@ -452,12 +452,13 @@ def main():
             obstacle.draw(SCREEN)
             obstacle.update()
             if player.dino_rect.colliderect(obstacle.rect):
-                #if dino hits obstacle
+                #if dino hits obstacle, dies
                 pygame.time.delay(2000)
+                #delay after it dies before returning to menu
                 death_count += 1
                 #adds 1 to death count
                 menu(death_count)
-                #dies
+               
         background()
 
         cloud.draw(SCREEN)
@@ -467,10 +468,11 @@ def main():
 
         clock.tick(30)
         pygame.display.update()
-#es------------------------------------------------------
+ #es------------------------------------------------------ 
 # SR 
 # Displays game menu to display start screen when game is first opened 
-# ALSO displays restart screen after dino dies 
+# ALSO displays restart screen after dino dies
+
 def menu(death_count): 
     global points
     #allows function to access 'points' variable from outside the function
@@ -481,6 +483,7 @@ def menu(death_count):
         current_time = datetime.datetime.now().hour
         #Gets the current hour to check if it is daytime or nighttime 
         #To depict color of game
+     
         if 7 < current_time < 19:
             #checks if the current time is between 7am and 7pm
             FONT_COLOR=(0,0,0)
