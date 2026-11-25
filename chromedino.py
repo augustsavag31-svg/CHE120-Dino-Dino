@@ -455,6 +455,8 @@ def main():
                 #if dino hits obstacle, dies
                 pygame.time.delay(2000)
                 #delay after it dies before returning to menu
+                #note that this pauses the ENTIRE program for this time
+                #also it is in milliseconds
                 death_count += 1
                 #adds 1 to death count
                 menu(death_count)
