@@ -441,7 +441,7 @@ def main():
                 #if the number generated is 2
                 obstacles.append(Bird(BIRD))
                 #create a bird
-        #adds random obstacles when there are none i think (es)
+        #overall adds random obstacles when there are none
 
         for obstacle in obstacles:
             obstacle.draw(SCREEN)
