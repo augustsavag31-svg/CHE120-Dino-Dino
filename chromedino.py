@@ -328,7 +328,7 @@ class Bird(Obstacle):
         self.index += 1
         #increases the counter to continue the animation
 
-#es
+#es -------------------------------------------------------------------
 #note that global allows a global variable to be accessed
 #from inside a function instead of the function making a
 #new local variable
@@ -409,43 +409,59 @@ def main():
                     pygame.quit()
                     quit()
                 if event.type == pygame.KEYDOWN and event.key == pygame.K_u:
+                    #if u key is pressed unpause game (es)
                     unpause()
-#allows game to quit or unpaused (es)
+#allows game to be quit or unpaused (es)
     while run:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 run = False
             if event.type == pygame.KEYDOWN and event.key == pygame.K_p:
+                #if the key p is pressed (es)
                 run = False
                 paused()
-
+                #pause the game
         current_time = datetime.datetime.now().hour
+        #pulls current time
         if 7 < current_time < 19:
+        #if it is daytime (7am-7pm)
             SCREEN.fill((255, 255, 255))
+            #background colour is light (day)
         else:
             SCREEN.fill((0, 0, 0))
+            #background colour is dark (night)
+        
         userInput = pygame.key.get_pressed()
-
         player.draw(SCREEN)
         player.update(userInput)
 
         if len(obstacles) == 0:
             if random.randint(0, 2) == 0:
+                #generates random number from 0-2 
+                #if the number generated is zero
                 obstacles.append(SmallCactus(SMALL_CACTUS))
+                #create a small cactus
             elif random.randint(0, 2) == 1:
+                #if the number generated is 1
                 obstacles.append(LargeCactus(LARGE_CACTUS))
+                #create a large cactus
             elif random.randint(0, 2) == 2:
+                #if the number generated is 2
                 obstacles.append(Bird(BIRD))
-        #adds random obstacles when there are none i think (es)
+                #create a bird
+        #overall adds random obstacles when there are none
 
         for obstacle in obstacles:
             obstacle.draw(SCREEN)
             obstacle.update()
             if player.dino_rect.colliderect(obstacle.rect):
+                #if dino hits obstacle, dies
                 pygame.time.delay(2000)
+                #delay after it dies before returning to menu
                 death_count += 1
+                #adds 1 to death count
                 menu(death_count)
-
+               
         background()
 
         cloud.draw(SCREEN)
@@ -455,10 +471,11 @@ def main():
 
         clock.tick(30)
         pygame.display.update()
-
+ #es------------------------------------------------------ 
 # SR 
 # Displays game menu to display start screen when game is first opened 
-# ALSO displays restart screen after dino dies 
+# ALSO displays restart screen after dino dies
+
 def menu(death_count): 
     global points
     #allows function to access 'points' variable from outside the function
@@ -469,6 +486,7 @@ def menu(death_count):
         current_time = datetime.datetime.now().hour
         #Gets the current hour to check if it is daytime or nighttime 
         #To depict color of game
+     
         if 7 < current_time < 19:
             #checks if the current time is between 7am and 7pm
             FONT_COLOR=(0,0,0)
