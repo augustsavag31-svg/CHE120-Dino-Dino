@@ -325,7 +325,7 @@ class Bird(Obstacle):
         self.index += 1
         #increases the counter to continue the animation
 
-#es
+#es -------------------------------------------------------------------
 #note that global allows a global variable to be accessed
 #from inside a function instead of the function making a
 #new local variable
@@ -406,7 +406,7 @@ def main():
                     pygame.quit()
                     quit()
                 if event.type == pygame.KEYDOWN and event.key == pygame.K_u:
-                    #if u key is pressed unpause game
+                    #if u key is pressed unpause game (es)
                     unpause()
 #allows game to be quit or unpaused (es)
     while run:
@@ -414,16 +414,21 @@ def main():
             if event.type == pygame.QUIT:
                 run = False
             if event.type == pygame.KEYDOWN and event.key == pygame.K_p:
+                #if the key p is pressed (es)
                 run = False
                 paused()
-
+                #pause the game
         current_time = datetime.datetime.now().hour
+        #pulls current time
         if 7 < current_time < 19:
+        #if it is daytime (7am-7pm)
             SCREEN.fill((255, 255, 255))
+            #background colour is light (day)
         else:
             SCREEN.fill((0, 0, 0))
+            #background colour is dark (night)
+        
         userInput = pygame.key.get_pressed()
-
         player.draw(SCREEN)
         player.update(userInput)
 
@@ -462,7 +467,7 @@ def main():
 
         clock.tick(30)
         pygame.display.update()
-
+#es------------------------------------------------------
 # SR 
 # Displays game menu to display start screen when game is first opened 
 # ALSO displays restart screen after dino dies 
