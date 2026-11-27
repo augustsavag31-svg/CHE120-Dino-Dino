@@ -240,22 +240,35 @@ class Dinosaur:
     def draw(self, SCREEN):
         SCREEN.blit(self.image, (self.dino_rect.x, self.dino_rect.y))
 
-#sana
+#SR
 class Cloud:
+    #this class creates the decorative clouds in the background, 
+    #it has no collision
+    #has no effect on gameplay (SR)
     def __init__(self):
         self.x = SCREEN_WIDTH + random.randint(800, 1000)
+        #starts the cloud off the right edge of the screen by a random distance, so clouds
+        #do not all appear at the same time (SR)
         self.y = random.randint(50, 100)
+        #picks a random height near the top of the screen for the cloud (SR)
         self.image = CLOUD
+        #uses the cloud image loaded at the top of the file (SR)
         self.width = self.image.get_width()
+        #stores the image width so the code can tell when the cloud has fully left the screen (SR)
 
     def update(self):
         self.x -= game_speed
+        #moves the cloud left by the current game speed, so clouds speed up as the game does (SR)
         if self.x < -self.width:
+            #checks if the cloud has completely moved off the left side of the screen (SR)
             self.x = SCREEN_WIDTH + random.randint(2500, 3000)
             self.y = random.randint(50, 100)
+            #instead of deleting the cloud, it is moved back past the right edge with a new
+            #random height, and the larger range means it takes longer to reappear (SR)
 
     def draw(self, SCREEN):
         SCREEN.blit(self.image, (self.x, self.y))
+        #draws the cloud image onto the screen at its current position (SR)
 
 #AJ
 #This class contains code for obstacles such as cacti and birds
@@ -452,20 +465,29 @@ def main():
 
         clock.tick(30)
         pygame.display.update()
-
 # SR 
-# Displays game menu to display start screen when game is first opened 
-# ALSO displays restart screen after dino dies 
+
+#death_count is passed in from main, 
+#0 means the game has just been opened, anything
+#>0 means the player has died at least once 
+#and the restart screen should show (sr)
+
 def menu(death_count): 
     global points
     #allows function to access 'points' variable from outside the function
+    #points is only created in main, so it is only safe to 
+    #read here after a death (SR)
     global FONT_COLOR
     #font colour is changed depending on whether it is day or night
+    #global is needed so the new colour is stored in the module level FONT_COLOR (SR)
     run = True
+    #controls the menu loop, it keeps redrawing the screen 
+    #until the player presses a key (SR)
     while run:
         current_time = datetime.datetime.now().hour
         #Gets the current hour to check if it is daytime or nighttime 
         #To depict color of game
+     
         if 7 < current_time < 19:
             #checks if the current time is between 7am and 7pm
             FONT_COLOR=(0,0,0)
@@ -483,6 +505,7 @@ def menu(death_count):
         if death_count == 0:
             #checks if the game is being opened for the first time
             text = font.render("Press any Key to Start", True, FONT_COLOR)
+            #only the start message is needed as there is no score to show yet (SR)
         elif death_count > 0:
             #if the player has already died, the restart menu
             #is displayed instead
@@ -491,28 +514,41 @@ def menu(death_count):
             scoreRect = score.get_rect()
             scoreRect.center = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 50)
             SCREEN.blit(score, scoreRect)
+            #renders the score from the run that just ended and centres it
+            #50 pixels below the middle of the screen (SR)
             f = open("score.txt", "a")
             f.write(str(points) + "\n")
             f.close()
+            #opens score.txt in append mode and saves this run's score on a new line,
+            #append is used so previous scores are kept and not overwritten (SR)
             with open("score.txt", "r") as f:
                 #opens the score file in append mode so new 
                 #scores can be added without deleting old ones (SR)
                 score = (
                     f.read()
-                )  # Read all file in case values are not on a single line
-                score_ints = [int(x) for x in score.split()]  # Convert strings to ints
-            highscore = max(score_ints)  # sum all elements of the list
+                )  #Read all file in case values are not on a single line
+                score_ints = [int(x) for x in score.split()]  
+                # Convert strings to ints
+                #splits the text into separate numbers and converts each to an integer (SR)
+            highscore = max(score_ints)
+            #finds the largest saved score, note that the original comment said sum
+            #but max is used, so this finds the high score and not a total (SR)
             hs_score_text = font.render(
                 "High Score : " + str(highscore), True, FONT_COLOR
             )
             hs_score_rect = hs_score_text.get_rect()
             hs_score_rect.center = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 100)
             SCREEN.blit(hs_score_text, hs_score_rect)
+            #renders and centres the high score 100 pixels below the middle of the screen (SR)
         textRect = text.get_rect()
         textRect.center = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
         SCREEN.blit(text, textRect)
+        #centres whichever message was chosen above (start or restart) in the middle
+        #of the screen and draws it (SR)
         SCREEN.blit(RUNNING[0], (SCREEN_WIDTH // 2 - 20, SCREEN_HEIGHT // 2 - 140))
+        #draws the first running sprite above the text as decoration (SR)
         pygame.display.update()
+        #updates the display so everything drawn this loop becomes visible (SR)
         for event in pygame.event.get():
             #checks for events such as key presses or 
             #attempts to close the game (SR)
@@ -521,9 +557,19 @@ def menu(death_count):
                 pygame.display.quit()
                 pygame.quit()
                 exit()
+                #shuts down the display and pygame before closing the program (SR)
             if event.type == pygame.KEYDOWN:
                 main()
+                #any key press starts a new game by calling main (SR)
 
-# wtf? i come back to this one
 t1 = threading.Thread(target=menu(death_count=0), daemon=True)
+#creates a thread meant to run the menu separately from the main program, daemon=True
+#closes it automatically when the program exits (SR)
+
+#target=menu(death_count=0) calls menu immediately instead of passing it to the
+#thread, so the game actually runs on the main thread, target=menu, 
+#args=(0,) would fix this (SR)
 t1.start()
+#would normally start the thread, 
+#but is never reached while the game is running as the
+#line above does not finish until the program closes (SR)
