@@ -25,8 +25,17 @@ pygame.init()
 
 # Global Constants
 
+#CHANGES (as)
+#initialize level, hat, and coin variables (as)
+
 #LEVEL
 level = 1
+
+#HATS
+hat = "none"
+
+#COINS
+coins = 0
 
 #this defines the game windows size in pixels, defining this as a constant makes it easy
 #to resize the game, if necessary (as)
@@ -553,7 +562,7 @@ def main():
                 SCREEN.fill((255, 255, 255))
         else:
             if level == 1: #so new level is blue and original is black (as)
-                SCREEN.fill((0, 0, 139))
+                SCREEN.fill((16, 24, 60))
             else:
                 SCREEN.fill((0, 0, 0))
             
