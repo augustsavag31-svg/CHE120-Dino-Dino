@@ -375,12 +375,18 @@ class SmallCactus(Obstacle):
         self.type = random.randint(0, 2) 
         #randomly selects one of the three small cactus images (AJ)
         super().__init__(image, self.type)
+        
         #sets vertical postion of the small cactus (AJ)
+        #self.rect.y = 325
+        
+        #CHANGES (as)
         self.rect_.y = 325
 
-        self.rect = self.rect_.inflate(-50, -20)
-        self.rect.center = self.rect_.center
-        pygame.draw.rect(SCREEN, (255, 0, 0), self.rect, 2) #TEST
+        self.rect = self.rect_.inflate(-50, -20) #create smaller rect for collisions (as)
+        self.rect.center = self.rect_.center #center rect (as)
+        
+        #Used to test rects
+        #pygame.draw.rect(SCREEN, (255, 0, 0), self.rect, 2)
         
 #this class creates large cactus obstacles using the Obstacle class (AJ)
 class LargeCactus(Obstacle):
@@ -389,6 +395,7 @@ class LargeCactus(Obstacle):
         #randomly selects one of the three large cactus images (AJ)
         super().__init__(image, self.type)
         #sets vertical postion of the small cactus (AJ)
+        #self.rect.y = 300
         
         #CHANGES
         self.rect_.y = 300
@@ -413,9 +420,9 @@ class Bird(Obstacle):
         self.rect_.y = random.choice(self.BIRD_HEIGHTS) 
         #randomly choosesone of three heights for the bird (AJ)
         
-        #CHANGES
-        self.rect = self.rect_.inflate(-50, -20) #deflates the rect so collision are better
-        self.rect.center = self.rect_.center #center rect
+        #CHANGES (as)
+        self.rect = self.rect_.inflate(-50, -20) #deflates the rect so collision are better (as)
+        self.rect.center = self.rect_.center #center rect (as)
         
         self.index = 0 
         #starts animation counter at 0
