@@ -25,6 +25,9 @@ pygame.init()
 
 # Global Constants
 
+#LEVEL
+level = 1
+
 #this defines the game windows size in pixels, defining this as a constant makes it easy
 #to resize the game, if necessary (as)
 #sets the height of the game window in pixels (as)
@@ -44,14 +47,21 @@ pygame.display.set_icon(Ico)
 
 #loads the two running images which will alternate to create a running animation
 #these are stored in a list so the code can easily change the animation by indexing (as)
-RUNNING = [
+
+#CHANGE
+if level == 1:
+    RUNNING = [
     #pygame.image.load(os.path.join("assets/Dino", "DinoRun1.png")),
     #pygame.image.load(os.path.join("assets/Dino", "DinoRun2.png")),
-    #pygame.image.load(os.path.join("assets/Geese", "goose_sprite_1.jpeg")),
-    #pygame.image.load(os.path.join("assets/Geese", "goose_sprite2.jpeg"))
     pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite1.png")).convert_alpha(), (87, 94)),
     pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite2.png")).convert_alpha(), (87, 94)),
-]
+    ]
+else:
+    RUNNING = [
+    pygame.image.load(os.path.join("assets/Dino", "DinoRun1.png")),
+    pygame.image.load(os.path.join("assets/Dino", "DinoRun2.png")),
+    ]
+    
 #loads a single jumping image as the dinosaur is not animated while jumping (as)
 JUMPING = pygame.image.load(os.path.join("assets/Dino", "DinoJump.png"))
 
@@ -441,8 +451,8 @@ class Bird(Obstacle):
         self.index += 1
         #increases the counter to continue the animation
         
-        
-        pygame.draw.rect(SCREEN, (255, 0, 0), self.rect, 2) #TEST
+        #used to test rects(as)
+        #pygame.draw.rect(SCREEN, (255, 0, 0), self.rect, 2)
         
 #es
 #note that global allows a global variable to be accessed
@@ -537,11 +547,16 @@ def main():
 
         current_time = datetime.datetime.now().hour
         if 7 < current_time < 19:
-            #SCREEN.fill((255, 255, 255))
-            SCREEN.fill((173, 216, 230))
+            if level == 1: #so new level is blue and original is white (as)
+                SCREEN.fill((173, 216, 250))
+            else:
+                SCREEN.fill((255, 255, 255))
         else:
-            #SCREEN.fill((0, 0, 0))
-            SCREEN.fill((173, 216, 230))
+            if level == 1: #so new level is blue and original is black (as)
+                SCREEN.fill((0, 0, 139))
+            else:
+                SCREEN.fill((0, 0, 0))
+            
         userInput = pygame.key.get_pressed()
 
         player.draw(SCREEN)
