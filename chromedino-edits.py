@@ -45,8 +45,12 @@ pygame.display.set_icon(Ico)
 #loads the two running images which will alternate to create a running animation
 #these are stored in a list so the code can easily change the animation by indexing (as)
 RUNNING = [
-    pygame.image.load(os.path.join("assets/Dino", "DinoRun1.png")),
-    pygame.image.load(os.path.join("assets/Dino", "DinoRun2.png")),
+    #pygame.image.load(os.path.join("assets/Dino", "DinoRun1.png")),
+    #pygame.image.load(os.path.join("assets/Dino", "DinoRun2.png")),
+    #pygame.image.load(os.path.join("assets/Geese", "goose_sprite_1.jpeg")),
+    #pygame.image.load(os.path.join("assets/Geese", "goose_sprite2.jpeg"))
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite1.png")).convert_alpha(), (87, 94)),
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite2.png")).convert_alpha(), (87, 94)),
 ]
 #loads a single jumping image as the dinosaur is not animated while jumping (as)
 JUMPING = pygame.image.load(os.path.join("assets/Dino", "DinoJump.png"))
@@ -281,11 +285,11 @@ class Dinosaur:
     #to the user, it takes a copy of the current image and places it on the game screen
     #according to the dinosaurs current position (as)
     def draw(self, SCREEN):
-<<<<<<< Updated upstream
-        SCREEN.blit(self.image, (self.dino_rect.x, self.dino_rect.y))
+#<<<<<<< Updated upstream
+        #SCREEN.blit(self.image, (self.dino_rect.x, self.dino_rect.y))
 
 #SR
-=======
+#=======
         #SCREEN.blit(self.image, (self.dino_rect.x, self.dino_rect.y))
         SCREEN.blit(self.image, self.dino_rect_)
         
@@ -293,7 +297,7 @@ class Dinosaur:
         #pygame.draw.rect(SCREEN, (0, 255, 0), self.dino_rect_, 2)  # sprite rect
         #pygame.draw.rect(SCREEN, (255, 0, 0), self.dino_rect, 2)   # collision rect
 #sana
->>>>>>> Stashed changes
+#>>>>>>> Stashed changes
 class Cloud:
     #this class creates the decorative clouds in the background, 
     #it has no collision
@@ -533,9 +537,11 @@ def main():
 
         current_time = datetime.datetime.now().hour
         if 7 < current_time < 19:
-            SCREEN.fill((255, 255, 255))
+            #SCREEN.fill((255, 255, 255))
+            SCREEN.fill((173, 216, 230))
         else:
-            SCREEN.fill((0, 0, 0))
+            #SCREEN.fill((0, 0, 0))
+            SCREEN.fill((173, 216, 230))
         userInput = pygame.key.get_pressed()
 
         player.draw(SCREEN)

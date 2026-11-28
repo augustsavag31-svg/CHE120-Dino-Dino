@@ -47,6 +47,8 @@ pygame.display.set_icon(Ico)
 RUNNING = [
     pygame.image.load(os.path.join("assets/Dino", "DinoRun1.png")),
     pygame.image.load(os.path.join("assets/Dino", "DinoRun2.png")),
+    #pygame.image.load(os.path.join("assets/Geese", "goose_sprite_1.jpeg")),
+    #pygame.image.load(os.path.join("assets/Geese", "goose_sprite2.jpeg"))
 ]
 #loads a single jumping image as the dinosaur is not animated while jumping (as)
 JUMPING = pygame.image.load(os.path.join("assets/Dino", "DinoJump.png"))
