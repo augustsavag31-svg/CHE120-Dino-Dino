@@ -336,8 +336,8 @@ class Obstacle:
         self.type = type 
         #creates a rectangle around the obstacle which is used for posistioning (AJ)
         #Also detects collisions with the dinosaur (AJ)
-        #self.rect_ = self.image[self.type].get_rect() 
-        #self.rect = self.rect_.inflate(-50,-20)
+        #self.rect = self.image[self.type].get_rect() 
+        
         #CHANGE: decrease the size of obstacles rectangles to improve visuals (as)
         self.rect_ = self.image[self.type].get_rect()
         self.rect_.x = SCREEN_WIDTH
@@ -359,7 +359,7 @@ class Obstacle:
             #obstacles.pop() 
         self.rect_.x -= game_speed
 
-        self.rect = self.rect_.inflate(-50, -20)
+        self.rect = self.rect_.inflate(-50, -20) #CHANGE: create and center smaller rect for collisions (as)
         self.rect.center = self.rect_.center
 
         if self.rect_.x < -self.rect_.width:
