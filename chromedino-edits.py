@@ -646,18 +646,18 @@ def main():
              #   death_count += 1
              #   menu(death_count)
                 
-            for obstacle in obstacles:
-                 obstacle.draw(SCREEN)
-                 obstacle.update()
+        for obstacle in obstacles:
+            obstacle.draw(SCREEN)
+            obstacle.update()
                  
-                 if player.dino_rect.colliderect(obstacle.rect):
-                    pygame.time.delay(500)
-                    died = True
-                    run = False
-                    break
-
-            if died:
+            if player.dino_rect.colliderect(obstacle.rect):
+                pygame.time.delay(500)
+                died = True
+                run = False
                 break
+
+        if died:
+            break
 
         background()
 
