@@ -573,3 +573,6 @@ t1.start()
 #would normally start the thread, 
 #but is never reached while the game is running as the
 #line above does not finish until the program closes (SR)
+
+
+def start_menu(
