@@ -72,14 +72,32 @@ else:
     ]
     
 #loads a single jumping image as the dinosaur is not animated while jumping (as)
-JUMPING = pygame.image.load(os.path.join("assets/Dino", "DinoJump.png"))
+
+#CHANGE
+if level == 1:
+    JUMPING = pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_jump.png")).convert_alpha(), (87, 94))
+else:
+    JUMPING = pygame.image.load(os.path.join("assets/Dino", "DinoJump.png"))
 
 #loads the two ducking images which will alternate to create an animation so the dinosaur appears to
 #be moving these are stored in a list so the code can easily form animation by indexing (as)
-DUCKING = [
+
+if level == 1:
+    DUCKING = [pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_duck1.png")).convert_alpha(), (118, 60)),
+               pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_duck1.png")).convert_alpha(), (118, 60))
+                ]
+else:
+    DUCKING = [
     pygame.image.load(os.path.join("assets/Dino", "DinoDuck1.png")),
     pygame.image.load(os.path.join("assets/Dino", "DinoDuck2.png")),
-]
+    ]
+    
+#CHANGE: COIN
+COIN = [pygame.transform.scale(pygame.image.load(os.path.join("assets/Coins", "Coin_Sprite_1.png")),(68, 68)),
+        pygame.transform.scale(pygame.image.load(os.path.join("assets/Coins", "Coin_Sprite_2.png")),(47, 68)),
+        pygame.transform.scale(pygame.image.load(os.path.join("assets/Coins", "Coin_Sprite_3.png")),(34, 68))
+        ]
+
 
 #loads three variations of the small cactus obstacle, there are multiple as to allow the game
 #to randomly select one of the images, as to create variety in the games appearance
@@ -463,6 +481,39 @@ class Bird(Obstacle):
         #used to test rects(as)
         #pygame.draw.rect(SCREEN, (255, 0, 0), self.rect, 2)
         
+class Coin(Obstacle):
+    COIN_HEIGHTS = [270, 290, 320] #CHANGE: decrease lowest height from 250 to 270
+    #to account for rectangle size changes
+    #defines three possible heights where birds can appear (AJ)
+
+    def __init__(self, image):
+        print("Coin Created")
+        self.type = 0
+        #selects first bird image and uses the Obstacle class to set up the bird (AJ)
+        super().__init__(image, self.type)
+        self.rect_.y = random.choice(self.COIN_HEIGHTS) 
+        #randomly choosesone of three heights for the bird (AJ)
+        
+        #CHANGES (as)
+        self.rect = self.rect_.inflate(-50, -20) #deflates the rect so collision are better (as)
+        self.rect.center = self.rect_.center #center rect (as)
+        
+        self.index = 0 
+        #starts animation counter at 0
+
+#displays the bird and creates the flying animation (AJ)
+    def draw(self, SCREEN):
+        if self.index >= 18:
+            self.index = 0
+        #resets the counter so the animstion can repeat
+        SCREEN.blit(self.image[self.index // 6], self.rect) 
+        #switches between bird images to create flying animation effect
+        self.index += 1
+        #increases the counter to continue the animation
+        print("Coin Drawn")
+        #used to test rects(as)
+        #pygame.draw.rect(SCREEN, (255, 0, 0), self.rect, 2)
+        
 #es
 #note that global allows a global variable to be accessed
 #from inside a function instead of the function making a
@@ -485,6 +536,12 @@ def main():
     points = 0
     font = pygame.font.Font("freesansbold.ttf", 20)
     obstacles = []
+    
+    #CHANGE : add coin
+    coin = Coin(COIN)
+    obstacles.append(coin)
+    
+    
     death_count = 0
     pause = False
 #main initializes variables and settings for game (es)
@@ -693,6 +750,9 @@ def menu(death_count):
             if event.type == pygame.KEYDOWN:
                 main()
                 #any key press starts a new game by calling main (SR)
+
+
+
 
 t1 = threading.Thread(target=menu(death_count=0), daemon=True)
 #creates a thread meant to run the menu separately from the main program, daemon=True
