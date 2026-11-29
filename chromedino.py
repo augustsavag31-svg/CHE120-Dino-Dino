@@ -134,10 +134,7 @@ class Dinosaur:
         self.image = self.run_img[0]
         #creates a rectangle around the dinosaurs sprite, this will be used for positioning
         #the dinosaur, as well as collision detection (as)
-        #####self.dino_rect = self.image.get_rect()
-        
-        self.dino_rect_ = self.image.get_rect()
-        self.dino_rect = self.dino_rect_.inflate(-30,-30)
+        self.dino_rect = self.image.get_rect()
         #set the position equal to the dinosaur's initial position on the screen (as)
         self.dino_rect.x = self.X_POS
         self.dino_rect.y = self.Y_POS

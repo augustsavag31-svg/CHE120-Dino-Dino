@@ -25,6 +25,18 @@ pygame.init()
 
 # Global Constants
 
+#CHANGES (as)
+#initialize level, hat, and coin variables (as)
+
+#LEVEL
+level = 1
+
+#HATS
+hat = "none"
+
+#COINS
+coins = 0
+
 #this defines the game windows size in pixels, defining this as a constant makes it easy
 #to resize the game, if necessary (as)
 #sets the height of the game window in pixels (as)
@@ -44,19 +56,48 @@ pygame.display.set_icon(Ico)
 
 #loads the two running images which will alternate to create a running animation
 #these are stored in a list so the code can easily change the animation by indexing (as)
-RUNNING = [
+
+#CHANGE
+if level == 1:
+    RUNNING = [
+    #pygame.image.load(os.path.join("assets/Dino", "DinoRun1.png")),
+    #pygame.image.load(os.path.join("assets/Dino", "DinoRun2.png")),
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite1.png")).convert_alpha(), (87, 94)),
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite2.png")).convert_alpha(), (87, 94)),
+    ]
+else:
+    RUNNING = [
     pygame.image.load(os.path.join("assets/Dino", "DinoRun1.png")),
     pygame.image.load(os.path.join("assets/Dino", "DinoRun2.png")),
-]
+    ]
+    
 #loads a single jumping image as the dinosaur is not animated while jumping (as)
-JUMPING = pygame.image.load(os.path.join("assets/Dino", "DinoJump.png"))
+
+#CHANGE
+if level == 1:
+    JUMPING = pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_jump.png")).convert_alpha(), (87, 94))
+else:
+    JUMPING = pygame.image.load(os.path.join("assets/Dino", "DinoJump.png"))
 
 #loads the two ducking images which will alternate to create an animation so the dinosaur appears to
 #be moving these are stored in a list so the code can easily form animation by indexing (as)
-DUCKING = [
+
+if level == 1:
+    DUCKING = [pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_duck1.png")).convert_alpha(), (118, 60)),
+               pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_duck1.png")).convert_alpha(), (118, 60))
+                ]
+else:
+    DUCKING = [
     pygame.image.load(os.path.join("assets/Dino", "DinoDuck1.png")),
     pygame.image.load(os.path.join("assets/Dino", "DinoDuck2.png")),
-]
+    ]
+    
+#CHANGE: COIN
+COIN = [pygame.transform.scale(pygame.image.load(os.path.join("assets/Coins", "Coin_Sprite_1.png")),(68, 68)),
+        pygame.transform.scale(pygame.image.load(os.path.join("assets/Coins", "Coin_Sprite_2.png")),(47, 68)),
+        pygame.transform.scale(pygame.image.load(os.path.join("assets/Coins", "Coin_Sprite_3.png")),(34, 68))
+        ]
+
 
 #loads three variations of the small cactus obstacle, there are multiple as to allow the game
 #to randomly select one of the images, as to create variety in the games appearance
@@ -134,7 +175,12 @@ class Dinosaur:
         self.image = self.run_img[0]
         #creates a rectangle around the dinosaurs sprite, this will be used for positioning
         #the dinosaur, as well as collision detection (as)
-        self.dino_rect = self.image.get_rect()
+        
+        #CHANGE
+        self.dino_rect_ = self.image.get_rect() #temporary place holder/rectangle around the sprite (as)
+        self.dino_rect = self.dino_rect_.inflate(-60,-30) #decrease the size of the dinosaurs rectangle to
+        #improve the visuals of collisions (as)
+        
         #set the position equal to the dinosaur's initial position on the screen (as)
         self.dino_rect.x = self.X_POS
         self.dino_rect.y = self.Y_POS
@@ -156,7 +202,11 @@ class Dinosaur:
         #simple, continuous, and looping animation while the dinosaur is running or jumping (as)
         if self.step_index >= 10:
             self.step_index = 0
-
+            
+        #CHANGE - used to test new rectangles (as)  
+        #pygame.draw.rect(SCREEN, (255, 0, 0), self.dino_rect, 2)
+        
+        
         #this statement will put the dinosaur into the jump state if the user presses either
         #the up arrow key or the space bar, assuming the dinosaur is not already in a jump,
         #this caveat is what prevents double jumping (as)
@@ -187,12 +237,25 @@ class Dinosaur:
         #always result in 0 or 1, which are the indexes of the sprites DinoDuck1 and DinoDuck2
         #in duck_img (as)
         self.image = self.duck_img[self.step_index // 5]
+        
+        #OLD CODE/COMMENTS
         #sets the dinosaurs rectangle to match the dimentions of the current duck image (as)
-        self.dino_rect = self.image.get_rect()
+        #self.dino_rect = self.image.get_rect()
         #the dinosaur remains at its default horizontal position (as)
-        self.dino_rect.x = self.X_POS
+        #self.dino_rect.x = self.X_POS
         #lowers the sprite to the previously defined verticle position for during the duck state (as)
-        self.dino_rect.y = self.Y_POS_DUCK
+        #self.dino_rect.y = self.Y_POS_DUCK
+        
+        #CHANGE (as)
+        self.dino_rect_ = self.image.get_rect() #temp rectangle (as)
+        self.dino_rect_.x = self.X_POS #define x and y positions (as)
+        self.dino_rect_.y = self.Y_POS_DUCK
+
+        self.dino_rect = self.dino_rect_.inflate(-60, -50) #deflate rectangle for better appearance of collisions (as)
+        self.dino_rect.center = self.dino_rect_.center #center new rectangle (as)
+
+        #self.dino_rect = temp_rect.inflate(-60, -50)
+        
         #increases the step_index to allow the animation cycle to occur as previously described (as)
         self.step_index += 1
     
@@ -205,12 +268,26 @@ class Dinosaur:
         #always result in 0 or 1, which are the indexes of the sprites DinoRun1 and DinoRun2
         #in run_img (as)
         self.image = self.run_img[self.step_index // 5]
+        
+        #OLD CODE
         #sets the dinosaurs rectangle to match the dimentions of the current run image (as)
-        self.dino_rect = self.image.get_rect()
+        #self.dino_rect = self.image.get_rect()
+        
+        #CHANGE
+        self.dino_rect_ = self.image.get_rect() #temporary rectangle (as)
+        self.dino_rect_.x = self.X_POS #set position (as)
+        self.dino_rect_.y = self.Y_POS
+
+        self.dino_rect = self.dino_rect_.inflate(-60, -30) #deflate and center smaller rectangle for collisions(as)
+        self.dino_rect.center = self.dino_rect_.center
+        
+        #OLD CODE
         #the dinosaur remains at its default horizontal position (as)
-        self.dino_rect.x = self.X_POS
+        #self.dino_rect.x = self.X_POS
         #the dinosaur is set to its default vertical position, which is on the ground (as)
-        self.dino_rect.y = self.Y_POS
+        #self.dino_rect.y = self.Y_POS
+        
+        
         #increases the step_index to allow the animation cycle to occur as previously described (as)
         self.step_index += 1
 
@@ -221,10 +298,17 @@ class Dinosaur:
         #sets the dinosaur to appear as the jumping sprite
         self.image = self.jump_img
         if self.dino_jump:
+            
+            #OLD CODE\COMMENTS
             #adjust the dinosaur's verticle position based on it's current velocity 
             #positive velocity resulting in upwards displacement, negative velocity resulting
             #in downwards displacement (as)
-            self.dino_rect.y -= self.jump_vel * 4
+            #self.dino_rect.y -= self.jump_vel * 4
+            
+            #CHANGES (as)
+            self.dino_rect_.y -= self.jump_vel * 4 #Use rect_ to define velocity (as)
+            self.dino_rect.center = self.dino_rect_.center #center collision rect based on rect_ (as)
+
             #reduce the velocity slightly each jump to simulate gravity (as)
             self.jump_vel -= 0.8
         #if the current jump velocity is less than the negative of the initial jump velocity,
@@ -238,9 +322,19 @@ class Dinosaur:
     #to the user, it takes a copy of the current image and places it on the game screen
     #according to the dinosaurs current position (as)
     def draw(self, SCREEN):
-        SCREEN.blit(self.image, (self.dino_rect.x, self.dino_rect.y))
+#<<<<<<< Updated upstream
+        #SCREEN.blit(self.image, (self.dino_rect.x, self.dino_rect.y))
 
 #SR
+#=======
+        #SCREEN.blit(self.image, (self.dino_rect.x, self.dino_rect.y))
+        SCREEN.blit(self.image, self.dino_rect_)
+        
+        #used to test rects
+        #pygame.draw.rect(SCREEN, (0, 255, 0), self.dino_rect_, 2)  # sprite rect
+        #pygame.draw.rect(SCREEN, (255, 0, 0), self.dino_rect, 2)   # collision rect
+#sana
+#>>>>>>> Stashed changes
 class Cloud:
     #this class creates the decorative clouds in the background, 
     #it has no collision
@@ -279,32 +373,62 @@ class Obstacle:
         self.type = type 
         #creates a rectangle around the obstacle which is used for posistioning (AJ)
         #Also detects collisions with the dinosaur (AJ)
-        self.rect = self.image[self.type].get_rect() 
+        #self.rect = self.image[self.type].get_rect() 
+        
+        #CHANGE: decrease the size of obstacles rectangles to improve visuals (as)
+        self.rect_ = self.image[self.type].get_rect()
+        self.rect_.x = SCREEN_WIDTH
+
+        self.rect = self.rect_.inflate(-50, -20)
+        self.rect.center = self.rect_.center
+        
+        
         #starts the obstacle at the right side of the screen
-        self.rect.x = SCREEN_WIDTH 
+        #self.rect.x = SCREEN_WIDTH 
         
 #updates the postion of the obstacle as the game runs (AJ)
     def update(self):
         #moves obstacle to the left based on the current game speed (AJ)
-        self.rect.x -= game_speed 
+        #self.rect.x -= game_speed 
         #checks if the obstacle has completely moved off the screen (AJ)
-        if self.rect.x < -self.rect.width:
+        #if self.rect.x < -self.rect.width:
             #removes obstacles once they leave the screen(AJ)
-            obstacles.pop() 
-            
+            #obstacles.pop() 
+        self.rect_.x -= game_speed
+
+        self.rect = self.rect_.inflate(-50, -20) #CHANGE: create and center smaller rect for collisions (as)
+        self.rect.center = self.rect_.center
+
+        if self.rect_.x < -self.rect_.width:
+            obstacles.pop()
 #displays the obstacle at its current postion on the screen (AJ)
     def draw(self, SCREEN):
-        SCREEN.blit(self.image[self.type], self.rect) 
+        #SCREEN.blit(self.image[self.type], self.rect) 
 
+        SCREEN.blit(self.image[self.type], self.rect_)
+        
+        #Used to test rect (as)
+        #pygame.draw.rect(SCREEN, (255, 0, 0), self.rect, 2)
+        
 #this class creates small catus obstacles using the Obstacle class (AJ)
 class SmallCactus(Obstacle):
     def __init__(self, image):
         self.type = random.randint(0, 2) 
         #randomly selects one of the three small cactus images (AJ)
         super().__init__(image, self.type)
+        
         #sets vertical postion of the small cactus (AJ)
-        self.rect.y = 325
+        #self.rect.y = 325
+        
+        #CHANGES (as)
+        self.rect_.y = 325
 
+        self.rect = self.rect_.inflate(-50, -20) #create smaller rect for collisions (as)
+        self.rect.center = self.rect_.center #center rect (as)
+        
+        #Used to test rects
+        #pygame.draw.rect(SCREEN, (255, 0, 0), self.rect, 2)
+        
 #this class creates large cactus obstacles using the Obstacle class (AJ)
 class LargeCactus(Obstacle):
     def __init__(self, image):
@@ -312,19 +436,35 @@ class LargeCactus(Obstacle):
         #randomly selects one of the three large cactus images (AJ)
         super().__init__(image, self.type)
         #sets vertical postion of the small cactus (AJ)
-        self.rect.y = 300
-
+        #self.rect.y = 300
+        
+        #CHANGES
+        self.rect_.y = 300
+        
+        self.rect = self.rect_.inflate(-50, -20) #create smaller rect for collisions (as)
+        self.rect.center = self.rect_.center #center rect (as)
+        
+        #Used to test rects
+        #pygame.draw.rect(SCREEN, (255, 0, 0), self.rect, 2) 
+        
+        
 #this class creates bird obstacles and controls their animation (AJ)
 class Bird(Obstacle):
-    BIRD_HEIGHTS = [250, 290, 320]
+    BIRD_HEIGHTS = [270, 290, 320] #CHANGE: decrease lowest height from 250 to 270
+    #to account for rectangle size changes
     #defines three possible heights where birds can appear (AJ)
 
     def __init__(self, image):
         self.type = 0
         #selects first bird image and uses the Obstacle class to set up the bird (AJ)
         super().__init__(image, self.type)
-        self.rect.y = random.choice(self.BIRD_HEIGHTS) 
+        self.rect_.y = random.choice(self.BIRD_HEIGHTS) 
         #randomly choosesone of three heights for the bird (AJ)
+        
+        #CHANGES (as)
+        self.rect = self.rect_.inflate(-50, -20) #deflates the rect so collision are better (as)
+        self.rect.center = self.rect_.center #center rect (as)
+        
         self.index = 0 
         #starts animation counter at 0
 
@@ -337,7 +477,43 @@ class Bird(Obstacle):
         #switches between bird images to create flying animation effect
         self.index += 1
         #increases the counter to continue the animation
+        
+        #used to test rects(as)
+        #pygame.draw.rect(SCREEN, (255, 0, 0), self.rect, 2)
+        
+class Coin(Obstacle):
+    COIN_HEIGHTS = [270, 290, 320] #CHANGE: decrease lowest height from 250 to 270
+    #to account for rectangle size changes
+    #defines three possible heights where birds can appear (AJ)
 
+    def __init__(self, image):
+        print("Coin Created")
+        self.type = 0
+        #selects first bird image and uses the Obstacle class to set up the bird (AJ)
+        super().__init__(image, self.type)
+        self.rect_.y = random.choice(self.COIN_HEIGHTS) 
+        #randomly choosesone of three heights for the bird (AJ)
+        
+        #CHANGES (as)
+        self.rect = self.rect_.inflate(-50, -20) #deflates the rect so collision are better (as)
+        self.rect.center = self.rect_.center #center rect (as)
+        
+        self.index = 0 
+        #starts animation counter at 0
+
+#displays the bird and creates the flying animation (AJ)
+    def draw(self, SCREEN):
+        if self.index >= 18:
+            self.index = 0
+        #resets the counter so the animstion can repeat
+        SCREEN.blit(self.image[self.index // 6], self.rect) 
+        #switches between bird images to create flying animation effect
+        self.index += 1
+        #increases the counter to continue the animation
+        print("Coin Drawn")
+        #used to test rects(as)
+        #pygame.draw.rect(SCREEN, (255, 0, 0), self.rect, 2)
+        
 #es
 #note that global allows a global variable to be accessed
 #from inside a function instead of the function making a
@@ -360,6 +536,12 @@ def main():
     points = 0
     font = pygame.font.Font("freesansbold.ttf", 20)
     obstacles = []
+    
+    #CHANGE : add coin
+    coin = Coin(COIN)
+    obstacles.append(coin)
+    
+    
     death_count = 0
     pause = False
 #main initializes variables and settings for game (es)
@@ -431,9 +613,16 @@ def main():
 
         current_time = datetime.datetime.now().hour
         if 7 < current_time < 19:
-            SCREEN.fill((255, 255, 255))
+            if level == 1: #so new level is blue and original is white (as)
+                SCREEN.fill((173, 216, 250))
+            else:
+                SCREEN.fill((255, 255, 255))
         else:
-            SCREEN.fill((0, 0, 0))
+            if level == 1: #so new level is blue and original is black (as)
+                SCREEN.fill((16, 24, 60))
+            else:
+                SCREEN.fill((0, 0, 0))
+            
         userInput = pygame.key.get_pressed()
 
         player.draw(SCREEN)
@@ -561,6 +750,9 @@ def menu(death_count):
             if event.type == pygame.KEYDOWN:
                 main()
                 #any key press starts a new game by calling main (SR)
+
+
+
 
 t1 = threading.Thread(target=menu(death_count=0), daemon=True)
 #creates a thread meant to run the menu separately from the main program, daemon=True
