@@ -484,15 +484,15 @@ class Bird(Obstacle):
 class Coin(Obstacle):
     COIN_HEIGHTS = [270, 290, 320] #CHANGE: decrease lowest height from 250 to 270
     #to account for rectangle size changes
-    #defines three possible heights where birds can appear (AJ)
+    
 
     def __init__(self, image):
         print("Coin Created")
         self.type = 0
-        #selects first bird image and uses the Obstacle class to set up the bird (AJ)
+        #selects first coin image and uses the Obstacle class to set up the coin (AJ)
         super().__init__(image, self.type)
         self.rect_.y = random.choice(self.COIN_HEIGHTS) 
-        #randomly choosesone of three heights for the bird (AJ)
+        #randomly choosesone of three heights for the coin (AJ)
         
         #CHANGES (as)
         self.rect = self.rect_.inflate(-50, -20) #deflates the rect so collision are better (as)
@@ -501,13 +501,13 @@ class Coin(Obstacle):
         self.index = 0 
         #starts animation counter at 0
 
-#displays the bird and creates the flying animation (AJ)
+#displays the coin (AJ)
     def draw(self, SCREEN):
         if self.index >= 18:
             self.index = 0
         #resets the counter so the animstion can repeat
         SCREEN.blit(self.image[self.index // 6], self.rect) 
-        #switches between bird images to create flying animation effect
+        #switches between coin images to create turning animation effect
         self.index += 1
         #increases the counter to continue the animation
         print("Coin Drawn")
