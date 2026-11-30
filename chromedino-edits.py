@@ -32,7 +32,7 @@ pygame.init()
 level = 1
 
 #HATS
-hat = "santa"
+hat = "none"
 
 #COINS
 coins = 0
@@ -59,27 +59,12 @@ pygame.display.set_icon(Ico)
 
 #CHANGE
 if level == 1:
-    if hat == "fed":
-        RUNNING = [
-                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_fed1.png")).convert_alpha(), (87, 99)),
-                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_fed2.png")).convert_alpha(), (87, 99))]
-    elif hat == "party":
-        RUNNING = [
-                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_party1.png")).convert_alpha(), (87, 110)),
-                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_party2.png")).convert_alpha(), (87, 110))]
-    elif hat == "santa":
-        RUNNING = [
-                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_santa1.png")).convert_alpha(), (87, 97)),
-                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_santa2.png")).convert_alpha(), (87, 97))]
-    elif hat == "cone":
-        RUNNING = [
-                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_cone1.png")).convert_alpha(), (87, 96)),
-                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_cone2.png")).convert_alpha(), (87, 96))]
-    else:
-        RUNNING = [
-                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite1.png")).convert_alpha(), (87, 94)),
-                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite2.png")).convert_alpha(), (87, 94))]
-    
+    RUNNING = [
+    #pygame.image.load(os.path.join("assets/Dino", "DinoRun1.png")),
+    #pygame.image.load(os.path.join("assets/Dino", "DinoRun2.png")),
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite1.png")).convert_alpha(), (87, 94)),
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite2.png")).convert_alpha(), (87, 94)),
+    ]
 else:
     RUNNING = [
     pygame.image.load(os.path.join("assets/Dino", "DinoRun1.png")),
@@ -90,18 +75,7 @@ else:
 
 #CHANGE
 if level == 1:
-    if hat == "fed":
-        JUMPING = pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_jump_fed.png")).convert_alpha(), (87, 99))
-    elif hat == "party":
-        JUMPING = pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_jump_party.png")).convert_alpha(), (87, 110))
-    elif hat == "santa":
-        JUMPING = pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_jump_santa.png")).convert_alpha(), (87, 97))
-    elif hat == "cone":
-        JUMPING = pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_jump_cone.png")).convert_alpha(), (87, 96))
-    else:
-        JUMPING = pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_jump.png")).convert_alpha(), (87, 94)),
-             
-    
+    JUMPING = pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_jump.png")).convert_alpha(), (87, 94))
 else:
     JUMPING = pygame.image.load(os.path.join("assets/Dino", "DinoJump.png"))
 
@@ -109,26 +83,9 @@ else:
 #be moving these are stored in a list so the code can easily form animation by indexing (as)
 
 if level == 1:
-    if hat == "fed":
-        DUCKING = [
-                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_duck_fed1.png")).convert_alpha(), (118, 60)),
-                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_duck_fed2.png")).convert_alpha(), (118, 60))]
-    elif hat == "party":
-        DUCKING = [
-                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_duck_party1.png")).convert_alpha(), (118, 60)),
-                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_duck_party2.png")).convert_alpha(), (118, 60))]
-    elif hat == "santa":
-        DUCKING = [
-                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_duck_santa1.png")).convert_alpha(), (118, 60)),
-                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_duck_santa2.png")).convert_alpha(), (118, 60))]
-    elif hat == "cone":
-        DUCKING = [
-                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_duck_cone1.png")).convert_alpha(), (118, 60)),
-                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_duck_cone2.png")).convert_alpha(), (118, 60))]
-    if hat == "none":
-        DUCKING = [
-                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_duck1.png")).convert_alpha(), (118, 60)),
-                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_duck1.png")).convert_alpha(), (118, 60))]
+    DUCKING = [pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_duck1.png")).convert_alpha(), (118, 60)),
+               pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_duck1.png")).convert_alpha(), (118, 60))
+                ]
 else:
     DUCKING = [
     pygame.image.load(os.path.join("assets/Dino", "DinoDuck1.png")),
@@ -145,27 +102,13 @@ COIN = [pygame.transform.scale(pygame.image.load(os.path.join("assets/Coins", "C
 #loads three variations of the small cactus obstacle, there are multiple as to allow the game
 #to randomly select one of the images, as to create variety in the games appearance
 #once again stored in a list to allow for accessing the sprite via indexing (as)
-if level == 1:
-    SMALL_CACTUS = [
-    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree1.png")),(55, 80)),
-    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree2.png")),(56, 80)),
-    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree3.png")),(56, 87))
-    ]
-else:
-    SMALL_CACTUS = [
+SMALL_CACTUS = [
     pygame.image.load(os.path.join("assets/Cactus", "SmallCactus1.png")),
     pygame.image.load(os.path.join("assets/Cactus", "SmallCactus2.png")),
     pygame.image.load(os.path.join("assets/Cactus", "SmallCactus3.png")),
 ]
 #same concept as for the small cacti, but with the large cactus images (as)
-if level == 1:
-    LARGE_CACTUS = [
-    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree1.png")),(75, 110)),
-    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree2.png")),(80, 110)),
-    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree3.png")),(80, 120))
-    ]
-else:
-    LARGE_CACTUS = [
+LARGE_CACTUS = [
     pygame.image.load(os.path.join("assets/Cactus", "LargeCactus1.png")),
     pygame.image.load(os.path.join("assets/Cactus", "LargeCactus2.png")),
     pygame.image.load(os.path.join("assets/Cactus", "LargeCactus3.png")),
@@ -174,30 +117,18 @@ else:
 #loads the two images used to represent birds in the game, once again, multiple images are
 #used to create the illusion of movement by the flapping of the birds wings, storing these
 #in a list allows the code to easily switch between image 1 and 2 using indexing (as)
-if level == 1:
-    BIRD = [
-    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Cloud.png")),(100, 70)),
-    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Cloud.png")),(100, 70))]
-else: 
-    BIRD = [
+BIRD = [
     pygame.image.load(os.path.join("assets/Bird", "Bird1.png")),
     pygame.image.load(os.path.join("assets/Bird", "Bird2.png")),
-    ]
+]
 
 #loads the cloud image, only one as the clouds are not animated, these are used as decoration (as)
-if level == 1:
-    CLOUD = pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Cloud.png")),(80, 56))
-
-else:
-    CLOUD = pygame.image.load(os.path.join("assets/Other", "Cloud.png"))
+CLOUD = pygame.image.load(os.path.join("assets/Other", "Cloud.png"))
 
 #loads the track (ground) image displayed beneath the dinosaur, this single image is repeatedly
 #drawn and moved to the left to create the illusion that the dinosaur is running forward
 #even though it remains at a constant horizontal position (as)
-if level == 1:
-    BG = pygame.image.load(os.path.join("assets/Nature", "Ground.png"))
-else:
-    BG = pygame.image.load(os.path.join("assets/Other", "Track.png"))
+BG = pygame.image.load(os.path.join("assets/Other", "Track.png"))
 
 #defines the default font colouring used for rendering text, a tuple is used to represent
 #RGB (red, green, blue), the current value will display as black (as)
@@ -490,7 +421,7 @@ class SmallCactus(Obstacle):
         #self.rect.y = 325
         
         #CHANGES (as)
-        self.rect_.y = 340
+        self.rect_.y = 325
 
         self.rect = self.rect_.inflate(-50, -20) #create smaller rect for collisions (as)
         self.rect.center = self.rect_.center #center rect (as)
@@ -508,7 +439,7 @@ class LargeCactus(Obstacle):
         #self.rect.y = 300
         
         #CHANGES
-        self.rect_.y = 315
+        self.rect_.y = 300
         
         self.rect = self.rect_.inflate(-50, -20) #create smaller rect for collisions (as)
         self.rect.center = self.rect_.center #center rect (as)
@@ -553,15 +484,15 @@ class Bird(Obstacle):
 class Coin(Obstacle):
     COIN_HEIGHTS = [270, 290, 320] #CHANGE: decrease lowest height from 250 to 270
     #to account for rectangle size changes
-    #defines three possible heights where birds can appear (AJ)
+    
 
     def __init__(self, image):
-        #print("Coin Created")
+        print("Coin Created")
         self.type = 0
-        #selects first bird image and uses the Obstacle class to set up the bird (AJ)
+        #selects first coin image and uses the Obstacle class to set up the coin (AJ)
         super().__init__(image, self.type)
         self.rect_.y = random.choice(self.COIN_HEIGHTS) 
-        #randomly choosesone of three heights for the bird (AJ)
+        #randomly choosesone of three heights for the coin (AJ)
         
         #CHANGES (as)
         self.rect = self.rect_.inflate(-50, -20) #deflates the rect so collision are better (as)
@@ -570,16 +501,16 @@ class Coin(Obstacle):
         self.index = 0 
         #starts animation counter at 0
 
-#displays the bird and creates the flying animation (AJ)
+#displays the coin (AJ)
     def draw(self, SCREEN):
         if self.index >= 18:
             self.index = 0
         #resets the counter so the animstion can repeat
         SCREEN.blit(self.image[self.index // 6], self.rect) 
-        #switches between bird images to create flying animation effect
+        #switches between coin images to create turning animation effect
         self.index += 1
         #increases the counter to continue the animation
-        #print("Coin Drawn")
+        print("Coin Drawn")
         #used to test rects(as)
         #pygame.draw.rect(SCREEN, (255, 0, 0), self.rect, 2)
         
@@ -590,7 +521,7 @@ class Coin(Obstacle):
 #the global variable can also be modified
 
 def main():
-    global game_speed, x_pos_bg, y_pos_bg, points, obstacles, coins
+    global game_speed, x_pos_bg, y_pos_bg, points, obstacles
     #so this uses global variables(es)
     run = True
     died = False
@@ -607,7 +538,9 @@ def main():
     font = pygame.font.Font("freesansbold.ttf", 20)
     obstacles = []
     
-    #removed add coin
+    #CHANGE : add coin
+    coin = Coin(COIN)
+    obstacles.append(coin)
     
     
 #_________ deathcount=0 removed since deathcount menu removed (SR)
@@ -629,12 +562,6 @@ def main():
         textRect = text.get_rect()  #makes text rectangle? (es)
         textRect.center = (900, 40)  #centres text rectangle at (900, 40) (es)
         SCREEN.blit(text, textRect)
-        
-        #displaying coin score (just took code from above)
-        coin_text = font.render("Coins: " + str(coins), True, FONT_COLOR)
-        coin_rect = coin_text.get_rect()
-        coin_rect.center = (1000, 60)
-        SCREEN.blit(coin_text, coin_rect)
 
     def background():
         global x_pos_bg, y_pos_bg
@@ -709,11 +636,6 @@ def main():
                 obstacles.append(LargeCactus(LARGE_CACTUS))
             elif random.randint(0, 2) == 2:
                 obstacles.append(Bird(BIRD))
-                #generates a coin if no other obstacle is generated
-            else:
-                obstacles.append(Coin(COIN))
-                
-        
         #adds random obstacles when there are none i think (es)
 
         #for obstacle in obstacles:
@@ -727,23 +649,12 @@ def main():
         for obstacle in obstacles:
             obstacle.draw(SCREEN)
             obstacle.update()
-            
-            #Coin collection logic adapted from Mario.py, lines 196-211
-             #from the original Super Mario game (AJ)   
+                 
             if player.dino_rect.colliderect(obstacle.rect):
-
-                #checks if the object is a coin (AJ)
-                if isinstance(obstacle, Coin):
-                    coins += 1
-                    obstacles.remove(obstacle)
-                    print("Coins:", coins)
-                    break
-                #ends the game if the object is an obstacle (AJ)
-                else:
-                    pygame.time.delay(500)
-                    died = True
-                    run = False
-                    break
+                pygame.time.delay(500)
+                died = True
+                run = False
+                break
 
         if died:
             break
@@ -856,9 +767,6 @@ def main():
           #      main()
                 #any key press starts a new game by calling main (SR)
 
-
-
-
 #t1 = threading.Thread(target=menu(death_count=0), daemon=True)
 #creates a thread meant to run the menu separately from the main program, daemon=True
 #closes it automatically when the program exits (SR)
@@ -870,8 +778,6 @@ def main():
 #would normally start the thread, 
 #but is never reached while the game is running as the
 #line above does not finish until the program closes (SR)
-
-
 
 def start_menu():
     global FONT_COLOR 
@@ -901,7 +807,7 @@ def start_menu():
         return max(scores)
 
     while running:
-        # givens menu colour and backrgound 
+        # givens menu colour and background (SR)
         current_time = datetime.datetime.now().hour
 
         if 7 < current_time < 19:
@@ -914,7 +820,7 @@ def start_menu():
         # MAIN MENU - gives menu text to indicate next steps 
         if current_menu == "main":
 
-            title = title_font.render("DINO DINO", True, FONT_COLOR)
+            title = title_font.render("Name??", True, FONT_COLOR)
             SCREEN.blit(title, title.get_rect(
                 center=(SCREEN_WIDTH // 2, 150)
             ))
@@ -1081,6 +987,7 @@ def start_menu():
                     elif event.key == pygame.K_m:
                         current_menu = "main"
 #WILL COMMENT AFTER - first test code 
+#YAYYY CODE WORKEd??
 
 # Start the game
 start_menu()
