@@ -57,6 +57,8 @@ pygame.display.set_icon(Ico)
 #loads the two running images which will alternate to create a running animation
 #these are stored in a list so the code can easily change the animation by indexing (as)
 
+#yo
+
 #CHANGE
 if level == 1:
     RUNNING = [
