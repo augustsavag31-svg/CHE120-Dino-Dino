@@ -544,7 +544,7 @@ class Coin(Obstacle):
 #the global variable can also be modified
 
 def main():
-    global game_speed, x_pos_bg, y_pos_bg, points, obstacles
+    global game_speed, x_pos_bg, y_pos_bg, points, obstacles, coins
     #so this uses global variables(es)
     run = True
     died = False
@@ -561,9 +561,7 @@ def main():
     font = pygame.font.Font("freesansbold.ttf", 20)
     obstacles = []
     
-    #CHANGE : add coin
-    coin = Coin(COIN)
-    obstacles.append(coin)
+    #removed add coin
     
     
 #_________ deathcount=0 removed since deathcount menu removed (SR)
@@ -585,6 +583,12 @@ def main():
         textRect = text.get_rect()  #makes text rectangle? (es)
         textRect.center = (900, 40)  #centres text rectangle at (900, 40) (es)
         SCREEN.blit(text, textRect)
+        
+        #displaying coin score (just took code from above)
+        coin_text = font.render("Coins: " + str(coins), True, FONT_COLOR)
+        coin_rect = coin_text.get_rect()
+        coin_rect.center = (1000, 60)
+        SCREEN.blit(coin_text, coin_rect)
 
     def background():
         global x_pos_bg, y_pos_bg
@@ -659,6 +663,11 @@ def main():
                 obstacles.append(LargeCactus(LARGE_CACTUS))
             elif random.randint(0, 2) == 2:
                 obstacles.append(Bird(BIRD))
+                #generates a coin if no other obstacle is generated
+            else:
+                obstacles.append(Coin(COIN))
+                
+        
         #adds random obstacles when there are none i think (es)
 
         #for obstacle in obstacles:
@@ -672,12 +681,23 @@ def main():
         for obstacle in obstacles:
             obstacle.draw(SCREEN)
             obstacle.update()
-                 
+            
+            #Coin collection logic adapted from Mario.py, lines 196-211
+             #from the original Super Mario game (AJ)   
             if player.dino_rect.colliderect(obstacle.rect):
-                pygame.time.delay(500)
-                died = True
-                run = False
-                break
+
+                #checks if the object is a coin (AJ)
+                if isinstance(obstacle, Coin):
+                    coins += 1
+                    obstacles.remove(obstacle)
+                    print("Coins:", coins)
+                    break
+                #ends the game if the object is an obstacle (AJ)
+                else:
+                    pygame.time.delay(500)
+                    died = True
+                    run = False
+                    break
 
         if died:
             break
