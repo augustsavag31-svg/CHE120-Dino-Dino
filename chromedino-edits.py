@@ -102,13 +102,27 @@ COIN = [pygame.transform.scale(pygame.image.load(os.path.join("assets/Coins", "C
 #loads three variations of the small cactus obstacle, there are multiple as to allow the game
 #to randomly select one of the images, as to create variety in the games appearance
 #once again stored in a list to allow for accessing the sprite via indexing (as)
-SMALL_CACTUS = [
+if level == 1:
+    SMALL_CACTUS = [
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree1.png")),(51, 71)),
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree2.png")),(52, 71)),
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree3.png")),(28, 75))
+    ]
+else:
+    SMALL_CACTUS = [
     pygame.image.load(os.path.join("assets/Cactus", "SmallCactus1.png")),
     pygame.image.load(os.path.join("assets/Cactus", "SmallCactus2.png")),
     pygame.image.load(os.path.join("assets/Cactus", "SmallCactus3.png")),
 ]
 #same concept as for the small cacti, but with the large cactus images (as)
-LARGE_CACTUS = [
+if level == 1:
+    LARGE_CACTUS = [
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree1.png")),(75, 110)),
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree2.png")),(80, 110)),
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree3.png")),(48, 120))
+    ]
+else:
+    LARGE_CACTUS = [
     pygame.image.load(os.path.join("assets/Cactus", "LargeCactus1.png")),
     pygame.image.load(os.path.join("assets/Cactus", "LargeCactus2.png")),
     pygame.image.load(os.path.join("assets/Cactus", "LargeCactus3.png")),
@@ -117,13 +131,22 @@ LARGE_CACTUS = [
 #loads the two images used to represent birds in the game, once again, multiple images are
 #used to create the illusion of movement by the flapping of the birds wings, storing these
 #in a list allows the code to easily switch between image 1 and 2 using indexing (as)
-BIRD = [
+if level == 1:
+    BIRD = [
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Cloud.png")),(100, 70)),
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Cloud.png")),(100, 70))]
+else: 
+    BIRD = [
     pygame.image.load(os.path.join("assets/Bird", "Bird1.png")),
     pygame.image.load(os.path.join("assets/Bird", "Bird2.png")),
-]
+    ]
 
 #loads the cloud image, only one as the clouds are not animated, these are used as decoration (as)
-CLOUD = pygame.image.load(os.path.join("assets/Other", "Cloud.png"))
+if level == 1:
+    CLOUD = pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Cloud.png")),(100, 70))
+
+else:
+    CLOUD = pygame.image.load(os.path.join("assets/Other", "Cloud.png"))
 
 #loads the track (ground) image displayed beneath the dinosaur, this single image is repeatedly
 #drawn and moved to the left to create the illusion that the dinosaur is running forward
