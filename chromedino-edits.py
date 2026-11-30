@@ -32,7 +32,7 @@ pygame.init()
 level = 1
 
 #HATS
-hat = "none"
+hat = "santa"
 
 #COINS
 coins = 0
@@ -59,12 +59,27 @@ pygame.display.set_icon(Ico)
 
 #CHANGE
 if level == 1:
-    RUNNING = [
-    #pygame.image.load(os.path.join("assets/Dino", "DinoRun1.png")),
-    #pygame.image.load(os.path.join("assets/Dino", "DinoRun2.png")),
-    pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite1.png")).convert_alpha(), (87, 94)),
-    pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite2.png")).convert_alpha(), (87, 94)),
-    ]
+    if hat == "fed":
+        RUNNING = [
+                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_fed1.png")).convert_alpha(), (87, 99)),
+                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_fed2.png")).convert_alpha(), (87, 99))]
+    elif hat == "party":
+        RUNNING = [
+                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_party1.png")).convert_alpha(), (87, 110)),
+                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_party2.png")).convert_alpha(), (87, 110))]
+    elif hat == "santa":
+        RUNNING = [
+                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_santa1.png")).convert_alpha(), (87, 97)),
+                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_santa2.png")).convert_alpha(), (87, 97))]
+    elif hat == "cone":
+        RUNNING = [
+                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_cone1.png")).convert_alpha(), (87, 96)),
+                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_cone2.png")).convert_alpha(), (87, 96))]
+    else:
+        RUNNING = [
+                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite1.png")).convert_alpha(), (87, 94)),
+                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite2.png")).convert_alpha(), (87, 94))]
+    
 else:
     RUNNING = [
     pygame.image.load(os.path.join("assets/Dino", "DinoRun1.png")),
@@ -75,7 +90,18 @@ else:
 
 #CHANGE
 if level == 1:
-    JUMPING = pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_jump.png")).convert_alpha(), (87, 94))
+    if hat == "fed":
+        JUMPING = pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_jump_fed.png")).convert_alpha(), (87, 99))
+    elif hat == "party":
+        JUMPING = pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_jump_party.png")).convert_alpha(), (87, 110))
+    elif hat == "santa":
+        JUMPING = pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_jump_santa.png")).convert_alpha(), (87, 97))
+    elif hat == "cone":
+        JUMPING = pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_jump_cone.png")).convert_alpha(), (87, 96))
+    else:
+        JUMPING = pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_jump.png")).convert_alpha(), (87, 94)),
+             
+    
 else:
     JUMPING = pygame.image.load(os.path.join("assets/Dino", "DinoJump.png"))
 
@@ -83,9 +109,26 @@ else:
 #be moving these are stored in a list so the code can easily form animation by indexing (as)
 
 if level == 1:
-    DUCKING = [pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_duck1.png")).convert_alpha(), (118, 60)),
-               pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_duck1.png")).convert_alpha(), (118, 60))
-                ]
+    if hat == "fed":
+        DUCKING = [
+                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_duck_fed1.png")).convert_alpha(), (118, 60)),
+                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_duck_fed2.png")).convert_alpha(), (118, 60))]
+    elif hat == "party":
+        DUCKING = [
+                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_duck_party1.png")).convert_alpha(), (118, 60)),
+                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_duck_party2.png")).convert_alpha(), (118, 60))]
+    elif hat == "santa":
+        DUCKING = [
+                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_duck_santa1.png")).convert_alpha(), (118, 60)),
+                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_duck_santa2.png")).convert_alpha(), (118, 60))]
+    elif hat == "cone":
+        DUCKING = [
+                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_duck_cone1.png")).convert_alpha(), (118, 60)),
+                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_duck_cone2.png")).convert_alpha(), (118, 60))]
+    if hat == "none":
+        DUCKING = [
+                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_duck1.png")).convert_alpha(), (118, 60)),
+                pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_duck1.png")).convert_alpha(), (118, 60))]
 else:
     DUCKING = [
     pygame.image.load(os.path.join("assets/Dino", "DinoDuck1.png")),
@@ -104,9 +147,9 @@ COIN = [pygame.transform.scale(pygame.image.load(os.path.join("assets/Coins", "C
 #once again stored in a list to allow for accessing the sprite via indexing (as)
 if level == 1:
     SMALL_CACTUS = [
-    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree1.png")),(51, 71)),
-    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree2.png")),(52, 71)),
-    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree3.png")),(28, 75))
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree1.png")),(55, 80)),
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree2.png")),(56, 80)),
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree3.png")),(56, 87))
     ]
 else:
     SMALL_CACTUS = [
@@ -119,7 +162,7 @@ if level == 1:
     LARGE_CACTUS = [
     pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree1.png")),(75, 110)),
     pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree2.png")),(80, 110)),
-    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree3.png")),(48, 120))
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree3.png")),(80, 120))
     ]
 else:
     LARGE_CACTUS = [
@@ -151,7 +194,10 @@ else:
 #loads the track (ground) image displayed beneath the dinosaur, this single image is repeatedly
 #drawn and moved to the left to create the illusion that the dinosaur is running forward
 #even though it remains at a constant horizontal position (as)
-BG = pygame.image.load(os.path.join("assets/Other", "Track.png"))
+if level == 1:
+    BG = pygame.image.load(os.path.join("assets/Nature", "Ground.png"))
+else:
+    BG = pygame.image.load(os.path.join("assets/Other", "Track.png"))
 
 #defines the default font colouring used for rendering text, a tuple is used to represent
 #RGB (red, green, blue), the current value will display as black (as)
@@ -444,7 +490,7 @@ class SmallCactus(Obstacle):
         #self.rect.y = 325
         
         #CHANGES (as)
-        self.rect_.y = 325
+        self.rect_.y = 340
 
         self.rect = self.rect_.inflate(-50, -20) #create smaller rect for collisions (as)
         self.rect.center = self.rect_.center #center rect (as)
@@ -462,7 +508,7 @@ class LargeCactus(Obstacle):
         #self.rect.y = 300
         
         #CHANGES
-        self.rect_.y = 300
+        self.rect_.y = 315
         
         self.rect = self.rect_.inflate(-50, -20) #create smaller rect for collisions (as)
         self.rect.center = self.rect_.center #center rect (as)
