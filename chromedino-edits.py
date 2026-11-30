@@ -547,6 +547,7 @@ def main():
     global game_speed, x_pos_bg, y_pos_bg, points, obstacles
     #so this uses global variables(es)
     run = True
+    died = False
     #dino runs continuously (es)
     clock = pygame.time.Clock()
     #using builtin functions to get a clock (es) ??
@@ -565,7 +566,7 @@ def main():
     obstacles.append(coin)
     
     
-    death_count = 0
+#_________ deathcount=0 removed since deathcount menu removed (SR)
     pause = False
 #main initializes variables and settings for game (es)
     def score():
@@ -660,13 +661,26 @@ def main():
                 obstacles.append(Bird(BIRD))
         #adds random obstacles when there are none i think (es)
 
+        #for obstacle in obstacles:
+            #obstacle.draw(SCREEN)
+           # obstacle.update()
+           # if player.dino_rect.colliderect(obstacle.rect):
+             #   pygame.time.delay(2000)
+             #   death_count += 1
+             #   menu(death_count)
+                
         for obstacle in obstacles:
             obstacle.draw(SCREEN)
             obstacle.update()
+                 
             if player.dino_rect.colliderect(obstacle.rect):
-                pygame.time.delay(2000)
-                death_count += 1
-                menu(death_count)
+                pygame.time.delay(500)
+                died = True
+                run = False
+                break
+
+        if died:
+            break
 
         background()
 
@@ -675,119 +689,332 @@ def main():
 
         score()
 
-        clock.tick(30)
         pygame.display.update()
-# SR 
+        clock.tick(30)
+
+    return died
+
+# SR ------------------------ COMMENTED OUT TO MAKE NEW MENU (SR)
 
 #death_count is passed in from main, 
 #0 means the game has just been opened, anything
 #>0 means the player has died at least once 
 #and the restart screen should show (sr)
 
-def menu(death_count): 
-    global points
+#def menu(death_count): 
+    #global points
     #allows function to access 'points' variable from outside the function
     #points is only created in main, so it is only safe to 
     #read here after a death (SR)
-    global FONT_COLOR
+    #global FONT_COLOR
     #font colour is changed depending on whether it is day or night
     #global is needed so the new colour is stored in the module level FONT_COLOR (SR)
-    run = True
+    #run = True
     #controls the menu loop, it keeps redrawing the screen 
     #until the player presses a key (SR)
-    while run:
-        current_time = datetime.datetime.now().hour
+    #while run:
+       # current_time = datetime.datetime.now().hour
         #Gets the current hour to check if it is daytime or nighttime 
         #To depict color of game
      
-        if 7 < current_time < 19:
+        #if 7 < current_time < 19:
             #checks if the current time is between 7am and 7pm
-            FONT_COLOR=(0,0,0)
+      #      FONT_COLOR=(0,0,0)
             #sets the text colour to black for daytime
-            SCREEN.fill((255, 255, 255))
+      #      SCREEN.fill((255, 255, 255))
             #sets the background to white (SR)
             
-        else:
-            FONT_COLOR=(255,255,255)
+      #  else:
+            #FONT_COLOR=(255,255,255)
             #sets the text colour to white for nighttime
-            SCREEN.fill((128, 128, 128)) #sets the background to grey
-        font = pygame.font.Font("freesansbold.ttf", 30)
+        #    SCREEN.fill((128, 128, 128)) #sets the background to grey
+      #  font = pygame.font.Font("freesansbold.ttf", 30)
         #sets the font and size used for menu text
 
-        if death_count == 0:
+     #   if death_count == 0:
             #checks if the game is being opened for the first time
-            text = font.render("Press any Key to Start", True, FONT_COLOR)
+    #        text = font.render("Press any Key to Start", True, FONT_COLOR)
             #only the start message is needed as there is no score to show yet (SR)
-        elif death_count > 0:
+     #   elif death_count > 0:
             #if the player has already died, the restart menu
             #is displayed instead
-            text = font.render("Press any Key to Restart", True, FONT_COLOR)
-            score = font.render("Your Score: " + str(points), True, FONT_COLOR)
-            scoreRect = score.get_rect()
-            scoreRect.center = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 50)
-            SCREEN.blit(score, scoreRect)
+      #      score = font.render("Your Score: " + str(points), True, FONT_COLOR)
+       #     scoreRect = score.get_rect()
+        #    scoreRect.center = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 50)
+         #   SCREEN.blit(score, scoreRect)
             #renders the score from the run that just ended and centres it
             #50 pixels below the middle of the screen (SR)
-            f = open("score.txt", "a")
-            f.write(str(points) + "\n")
-            f.close()
+          #  f = open("score.txt", "a")
+          # f.write(str(points) + "\n")
+          # f.close()
             #opens score.txt in append mode and saves this run's score on a new line,
             #append is used so previous scores are kept and not overwritten (SR)
-            with open("score.txt", "r") as f:
+        #    with open("score.txt", "r") as f:
                 #opens the score file in append mode so new 
                 #scores can be added without deleting old ones (SR)
-                score = (
-                    f.read()
-                )  #Read all file in case values are not on a single line
-                score_ints = [int(x) for x in score.split()]  
+        #        score = (
+       #             f.read()
+        #        )  #Read all file in case values are not on a single line
+        #        score_ints = [int(x) for x in score.split()]  
                 # Convert strings to ints
                 #splits the text into separate numbers and converts each to an integer (SR)
-            highscore = max(score_ints)
+        #    highscore = max(score_ints)
             #finds the largest saved score, note that the original comment said sum
             #but max is used, so this finds the high score and not a total (SR)
-            hs_score_text = font.render(
-                "High Score : " + str(highscore), True, FONT_COLOR
-            )
-            hs_score_rect = hs_score_text.get_rect()
-            hs_score_rect.center = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 100)
-            SCREEN.blit(hs_score_text, hs_score_rect)
+        #    hs_score_text = font.render(
+        #        "High Score : " + str(highscore), True, FONT_COLOR
+        #    )
+        #    hs_score_rect = hs_score_text.get_rect()
+        #    hs_score_rect.center = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 100)
+        #    SCREEN.blit(hs_score_text, hs_score_rect)
             #renders and centres the high score 100 pixels below the middle of the screen (SR)
-        textRect = text.get_rect()
-        textRect.center = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
-        SCREEN.blit(text, textRect)
+     #   textRect = text.get_rect()
+     #   textRect.center = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
+     #   SCREEN.blit(text, textRect)
         #centres whichever message was chosen above (start or restart) in the middle
         #of the screen and draws it (SR)
-        SCREEN.blit(RUNNING[0], (SCREEN_WIDTH // 2 - 20, SCREEN_HEIGHT // 2 - 140))
+   #     SCREEN.blit(RUNNING[0], (SCREEN_WIDTH // 2 - 20, SCREEN_HEIGHT // 2 - 140))
         #draws the first running sprite above the text as decoration (SR)
-        pygame.display.update()
+    #    pygame.display.update()
         #updates the display so everything drawn this loop becomes visible (SR)
-        for event in pygame.event.get():
+     #   for event in pygame.event.get():
             #checks for events such as key presses or 
             #attempts to close the game (SR)
-            if event.type == pygame.QUIT:
-                run = False
-                pygame.display.quit()
-                pygame.quit()
-                exit()
+         #   if event.type == pygame.QUIT:
+          #      run = False
+          #      pygame.display.quit()
+          #      pygame.quit()
+          #      exit()
                 #shuts down the display and pygame before closing the program (SR)
-            if event.type == pygame.KEYDOWN:
-                main()
+          #  if event.type == pygame.KEYDOWN:
+          #      main()
                 #any key press starts a new game by calling main (SR)
 
 
 
 
-t1 = threading.Thread(target=menu(death_count=0), daemon=True)
+#t1 = threading.Thread(target=menu(death_count=0), daemon=True)
 #creates a thread meant to run the menu separately from the main program, daemon=True
 #closes it automatically when the program exits (SR)
 
 #target=menu(death_count=0) calls menu immediately instead of passing it to the
 #thread, so the game actually runs on the main thread, target=menu, 
 #args=(0,) would fix this (SR)
-t1.start()
+#t1.start()
 #would normally start the thread, 
 #but is never reached while the game is running as the
 #line above does not finish until the program closes (SR)
 
 
-def start_menu(
+
+def start_menu():
+    global FONT_COLOR 
+    
+    global points
+
+    current_menu = "main"
+    running = True
+    highscore = 0
+
+    font = pygame.font.Font("freesansbold.ttf", 30)
+    title_font = pygame.font.Font("freesansbold.ttf", 50)
+
+    # Create score file if it does not exist
+    if not os.path.exists("score.txt"):
+        with open("score.txt", "w") as f:
+            f.write("0\n")
+
+    # Save score and calculate high score
+    def save_score():
+        with open("score.txt", "a") as f:
+            f.write(str(points) + "\n")
+
+        with open("score.txt", "r") as f:
+            scores = [int(x) for x in f.read().split()]
+
+        return max(scores)
+
+    while running:
+        # givens menu colour and backrgound 
+        current_time = datetime.datetime.now().hour
+
+        if 7 < current_time < 19:
+            FONT_COLOR = (0, 0, 0)
+            SCREEN.fill((255, 255, 255))
+        else:
+            FONT_COLOR = (255, 255, 255)
+            SCREEN.fill((128, 128, 128))
+
+        # MAIN MENU - gives menu text to indicate next steps 
+        if current_menu == "main":
+
+            title = title_font.render("DINO DINO", True, FONT_COLOR)
+            SCREEN.blit(title, title.get_rect(
+                center=(SCREEN_WIDTH // 2, 150)
+            ))
+
+            options = [
+                "Press 1 to Play",
+                "Press 2 for Level Selection",
+                "Press 3 for Shop",
+                "Press Q to Quit"
+            ]
+
+            for i in range(len(options)):
+                text = font.render(options[i], True, FONT_COLOR)
+                SCREEN.blit(text, text.get_rect(
+                    center=(SCREEN_WIDTH // 2, 270 + i * 55)
+                ))
+
+            SCREEN.blit(RUNNING[0], (SCREEN_WIDTH // 2 - 40, 490))
+
+        # LEVEL SELECTION
+        elif current_menu == "levels":
+
+            title = title_font.render("SELECT LEVEL", True, FONT_COLOR)
+            SCREEN.blit(title, title.get_rect(
+                center=(SCREEN_WIDTH // 2, 150)
+            ))
+
+            options = [
+                "Press 1 for Level 1",
+                "Press 2 for Level 2",
+                "Press ESC to Go Back"
+            ]
+
+            for i in range(len(options)):
+                text = font.render(options[i], True, FONT_COLOR)
+                SCREEN.blit(text, text.get_rect(
+                    center=(SCREEN_WIDTH // 2, 280 + i * 60)
+                ))
+
+        # SHOP
+        elif current_menu == "shop":
+
+            title = title_font.render("SHOP", True, FONT_COLOR)
+            SCREEN.blit(title, title.get_rect(
+                center=(SCREEN_WIDTH // 2, 150)
+            ))
+
+            options = [
+                "Shop Coming Soon!",
+                "Press ESC to Go Back"
+            ]
+
+            for i in range(len(options)):
+                text = font.render(options[i], True, FONT_COLOR)
+                SCREEN.blit(text, text.get_rect(
+                    center=(SCREEN_WIDTH // 2, 280 + i * 60)
+                ))
+
+        # LEVEL 2
+        elif current_menu == "level2":
+
+            title = title_font.render("LEVEL 2", True, FONT_COLOR)
+            SCREEN.blit(title, title.get_rect(
+                center=(SCREEN_WIDTH // 2, 150)
+            ))
+
+            options = [
+                "Coming Soon!",
+                "Press ESC to Go Back"
+            ]
+
+            for i in range(len(options)):
+                text = font.render(options[i], True, FONT_COLOR)
+                SCREEN.blit(text, text.get_rect(
+                    center=(SCREEN_WIDTH // 2, 280 + i * 60)
+                ))
+
+        # GAME OVER
+        elif current_menu == "death":
+
+            title = title_font.render("GAME OVER", True, FONT_COLOR)
+            SCREEN.blit(title, title.get_rect(
+                center=(SCREEN_WIDTH // 2, 140)
+            ))
+
+            options = [
+                "Your Score: " + str(points),
+                "High Score: " + str(highscore),
+                "Press R to Restart",
+                "Press M for Main Menu"
+            ]
+
+            for i in range(len(options)):
+                text = font.render(options[i], True, FONT_COLOR)
+                SCREEN.blit(text, text.get_rect(
+                    center=(SCREEN_WIDTH // 2, 250 + i * 55)
+                ))
+
+        pygame.display.update()
+
+        # KEYBOARD INPUT - MAINLY PLACEHOLDERS 
+        for event in pygame.event.get():
+
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                exit()
+
+            if event.type == pygame.KEYDOWN:
+
+                # MAIN MENU CONTROLS
+                if current_menu == "main":
+
+                    if event.key == pygame.K_1:
+                        if main():
+                            highscore = save_score()
+                            current_menu = "death"
+
+                    elif event.key == pygame.K_2:
+                        current_menu = "levels"
+
+                    elif event.key == pygame.K_3:
+                        current_menu = "shop"
+
+                    elif event.key == pygame.K_q:
+                        pygame.quit()
+                        exit()
+
+                # LEVEL SELECTION CONTROLS
+                elif current_menu == "levels":
+
+                    if event.key == pygame.K_1:
+                        if main():
+                            highscore = save_score()
+                            current_menu = "death"
+
+                    elif event.key == pygame.K_2:
+                        current_menu = "level2"
+
+                    elif event.key == pygame.K_ESCAPE:
+                        current_menu = "main"
+
+                # SHOP CONTROLS
+                elif current_menu == "shop":
+
+                    if event.key == pygame.K_ESCAPE:
+                        current_menu = "main"
+
+                # LEVEL 2 CONTROLS
+                elif current_menu == "level2":
+
+                    if event.key == pygame.K_ESCAPE:
+                        current_menu = "levels"
+
+                # GAME OVER CONTROLS
+                elif current_menu == "death":
+
+                    if event.key == pygame.K_r:
+                        if main():
+                            highscore = save_score()
+                            current_menu = "death"
+                        else:
+                            current_menu = "main"
+
+                    elif event.key == pygame.K_m:
+                        current_menu = "main"
+#WILL COMMENT AFTER - first test code 
+
+# Start the game
+start_menu()
