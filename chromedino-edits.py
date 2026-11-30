@@ -143,7 +143,7 @@ else:
 
 #loads the cloud image, only one as the clouds are not animated, these are used as decoration (as)
 if level == 1:
-    CLOUD = pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Cloud.png")),(100, 70))
+    CLOUD = pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Cloud.png")),(80, 56))
 
 else:
     CLOUD = pygame.image.load(os.path.join("assets/Other", "Cloud.png"))
@@ -510,7 +510,7 @@ class Coin(Obstacle):
     #defines three possible heights where birds can appear (AJ)
 
     def __init__(self, image):
-        print("Coin Created")
+        #print("Coin Created")
         self.type = 0
         #selects first bird image and uses the Obstacle class to set up the bird (AJ)
         super().__init__(image, self.type)
@@ -533,7 +533,7 @@ class Coin(Obstacle):
         #switches between bird images to create flying animation effect
         self.index += 1
         #increases the counter to continue the animation
-        print("Coin Drawn")
+        #print("Coin Drawn")
         #used to test rects(as)
         #pygame.draw.rect(SCREEN, (255, 0, 0), self.rect, 2)
         
