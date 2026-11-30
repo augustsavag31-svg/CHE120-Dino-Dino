@@ -611,7 +611,7 @@ def main():
     
     #removed add coin
     
-    
+#hello
 #_________ deathcount=0 removed since deathcount menu removed (SR)
     pause = False
 #main initializes variables and settings for game (es)
