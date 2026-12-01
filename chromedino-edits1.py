@@ -14,7 +14,7 @@ import os
 import random
 #imports the treading module, threading allows multiple tasks to run independently, on seperate threads
 #chromedino uses a thread to launch the game menu indepentetly of the main programs flow (as)
-import threading
+#import threading
 
 #import the pygame library which provides the required functionality for graphics, sound
 #input, and game development (as)
