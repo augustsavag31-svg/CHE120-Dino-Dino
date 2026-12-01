@@ -104,13 +104,35 @@ COIN = [pygame.transform.scale(pygame.image.load(os.path.join("assets/Coins", "C
 #loads three variations of the small cactus obstacle, there are multiple as to allow the game
 #to randomly select one of the images, as to create variety in the games appearance
 #once again stored in a list to allow for accessing the sprite via indexing (as)
+<<<<<<< HEAD
 SMALL_CACTUS = [
+=======
+if level == 1:
+    SMALL_CACTUS = [
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree1.png")),(51, 71)),
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree2.png")),(52, 71)),
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree3.png")),(28, 75))
+    ]
+else:
+    SMALL_CACTUS = [
+>>>>>>> parent of dc6ebb3 (Merge branch 'main' of https://github.com/augustsavag31-svg/Dino-Dino)
     pygame.image.load(os.path.join("assets/Cactus", "SmallCactus1.png")),
     pygame.image.load(os.path.join("assets/Cactus", "SmallCactus2.png")),
     pygame.image.load(os.path.join("assets/Cactus", "SmallCactus3.png")),
 ]
 #same concept as for the small cacti, but with the large cactus images (as)
+<<<<<<< HEAD
 LARGE_CACTUS = [
+=======
+if level == 1:
+    LARGE_CACTUS = [
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree1.png")),(75, 110)),
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree2.png")),(80, 110)),
+    pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Tree3.png")),(48, 120))
+    ]
+else:
+    LARGE_CACTUS = [
+>>>>>>> parent of dc6ebb3 (Merge branch 'main' of https://github.com/augustsavag31-svg/Dino-Dino)
     pygame.image.load(os.path.join("assets/Cactus", "LargeCactus1.png")),
     pygame.image.load(os.path.join("assets/Cactus", "LargeCactus2.png")),
     pygame.image.load(os.path.join("assets/Cactus", "LargeCactus3.png")),
