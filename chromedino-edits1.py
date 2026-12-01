@@ -59,7 +59,14 @@ pygame.display.set_icon(Ico)
 
 #yo
 
-#CHANGE
+#hat images
+party_picture = pygame.transform.scale_by(pygame.image.load(os.path.join("assets/Hats", "Party.png")).convert_alpha(), 1/12)
+#santa_picture = pygame.transform.scale_by(pygame.image.load(os.path.join("assets/Hats", "Santa.png")).convert_alpha(), 1/12)
+#fed_picture = pygame.transform.scale_by(pygame.image.load(os.path.join("assets/Hats", "Fed.png")).convert_alpha(), 1/12)
+cone_picture = pygame.transform.scale_by(pygame.image.load(os.path.join("assets/Hats", "Cone.png")).convert_alpha(), 1/12)
+
+#CHANGE 
+#conditionally loads images for goose level, if not in level one, will show dino sprites (as)
 if level == 1:
     if hat == "fed":
         RUNNING = [
@@ -188,8 +195,8 @@ else:
 
 #loads the cloud image, only one as the clouds are not animated, these are used as decoration (as)
 if level == 1:
-    CLOUD = pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Cloud.png")),(80, 56))
-
+    CLOUD = pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Cloud_hats.png")),(80, 56))
+    
 else:
     CLOUD = pygame.image.load(os.path.join("assets/Other", "Cloud.png"))
 
@@ -959,11 +966,12 @@ def start_menu():
         # SHOP
         elif current_menu == "shop":
 
-            title = title_font.render("SHOP", True, FONT_COLOR)
+            title = title_font.render("W-STORE", True, FONT_COLOR)
             SCREEN.blit(title, title.get_rect(
                 center=(SCREEN_WIDTH // 2, 150)
             ))
-
+            ####hat_rect_ = party_picture.get_rect()
+            ####hat_rect = hat_rect_
             options = [
                 "Shop Coming Soon!",
                 "Press ESC to Go Back"
