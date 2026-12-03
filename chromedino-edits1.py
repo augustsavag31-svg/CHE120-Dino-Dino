@@ -14,7 +14,7 @@ import os
 import random
 #imports the treading module, threading allows multiple tasks to run independently, on seperate threads
 #chromedino uses a thread to launch the game menu indepentetly of the main programs flow (as)
-import threading
+#import threading
 
 #import the pygame library which provides the required functionality for graphics, sound
 #input, and game development (as)
@@ -31,11 +31,8 @@ pygame.init()
 #LEVEL
 level = 1
 
-#HATS
-hat = "santa"
-
 #COINS
-coins = 0
+coins = 100
 
 #this defines the game windows size in pixels, defining this as a constant makes it easy
 #to resize the game, if necessary (as)
@@ -57,9 +54,28 @@ pygame.display.set_icon(Ico)
 #loads the two running images which will alternate to create a running animation
 #these are stored in a list so the code can easily change the animation by indexing (as)
 
-#yo
+#hat images
+party_picture = pygame.transform.scale_by(pygame.image.load(os.path.join("assets/Hats", "Party.png")).convert_alpha(), 1/12)
+santa_picture = pygame.transform.scale_by(pygame.image.load(os.path.join("assets/Hats", "Santa.png")).convert_alpha(), 1/12)
+fed_picture = pygame.transform.scale_by(pygame.image.load(os.path.join("assets/Hats", "Fed.png")).convert_alpha(), 1/12)
+cone_picture = pygame.transform.scale_by(pygame.image.load(os.path.join("assets/Hats", "Cone.png")).convert_alpha(), 1/12)
 
-#CHANGE
+#define hats for use in the store
+hat = "fed"
+
+hats = [
+    {"name": "Fedora", "id": "fed", "price": 15, "image": fed_picture},
+    {"name": "Santa", "id": "santa", "price": 25, "image": santa_picture},
+    {"name": "Party",  "id": "party", "price": 35, "image": party_picture},
+    {"name": "Cone", "id": "cone", "price": 50, "image": cone_picture},
+    ]
+
+selected_hat = 0
+
+owned_hats = {"fed"}
+
+#CHANGE 
+#conditionally loads images for goose level, if not in level one, will show dino sprites (as)
 if level == 1:
     if hat == "fed":
         RUNNING = [
@@ -188,8 +204,8 @@ else:
 
 #loads the cloud image, only one as the clouds are not animated, these are used as decoration (as)
 if level == 1:
-    CLOUD = pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Cloud.png")),(80, 56))
-
+    CLOUD = pygame.transform.scale(pygame.image.load(os.path.join("assets/Nature", "Cloud_hats.png")),(80, 56))
+    
 else:
     CLOUD = pygame.image.load(os.path.join("assets/Other", "Cloud.png"))
 
@@ -877,9 +893,12 @@ def main():
 
 def start_menu():
     global FONT_COLOR 
-    
     global points
-
+    global coins
+    global hats
+    global hat
+    global selected_hat
+    
     current_menu = "main"
     running = True
     highscore = 0
@@ -959,21 +978,72 @@ def start_menu():
         # SHOP
         elif current_menu == "shop":
 
-            title = title_font.render("SHOP", True, FONT_COLOR)
-            SCREEN.blit(title, title.get_rect(
-                center=(SCREEN_WIDTH // 2, 150)
-            ))
+            title = title_font.render("W-STORE", True, FONT_COLOR)
+            SCREEN.blit(title, title.get_rect(center=(SCREEN_WIDTH // 2, 90)))
+            
+            positions = [
+                (100,140), #Fedora
+                (500,140), #Santa
+                (100,340), #Party
+                (500,340) #Cone
+                ]
+            
+            for i, item in enumerate(hats):
+                
+                x,y = positions[i]
+                
+                #highlight selected hat
+                
+                if selected_hat == i:
+                    pygame.draw.rect(SCREEN, (255, 255,0), (x-10,y-10,350,140), 3)
+                
+                #hat image
+                SCREEN.blit(item["image"], (x,y))
+                
+                text_x = x + item["image"].get_width() + 20
+                
+                #hat name
+                name_text = font.render(item["name"], True, FONT_COLOR)
+                SCREEN.blit(name_text,(text_x, y))
+                
+                #price
+                price_text = font.render( f"Price: {item['price']}", True, FONT_COLOR)
+                SCREEN.blit(price_text,(text_x, y+35))
+                
+                #action text only on selected hat
+                if selected_hat == i:
+                    if item["id"] not in owned_hats:
+                        action = "P - Purchase"
+                    elif item["id"] != hat:
+                        action = "E - Equip"
+                    else:
+                        action = "Equipped"
+                    action_text = font.render(action, True, FONT_COLOR)
+                    SCREEN.blit(action_text,(text_x, y+70))
+                    
+            #Right side
+            pygame.draw.rect(SCREEN, FONT_COLOR, (250,560,500,180), 2)
+            current_title = font.render("CURRENT HAT", True, FONT_COLOR)
+            SCREEN.blit(current_title, (350,575))
+            current_hat = None
+            
+            for item in hats:
+                if item["id"] == hat:
+                    current_hat = item
+                    break
+            if current_hat is not None:
+                SCREEN.blit(current_hat["image"], (300,620))
+                current_name = font.render(current_hat["name"], True, FONT_COLOR)
+                SCREEN.blit(current_name, (450,630))
+                
+            #Coins
+            coins_text = font.render(f"Coins:{coins}", True, FONT_COLOR)
+            SCREEN.blit(coins_text, (450,680))
+            
+            #Esc reminder
+            help_text = font.render("ESC - Back", True, FONT_COLOR)
 
-            options = [
-                "Shop Coming Soon!",
-                "Press ESC to Go Back"
-            ]
-
-            for i in range(len(options)):
-                text = font.render(options[i], True, FONT_COLOR)
-                SCREEN.blit(text, text.get_rect(
-                    center=(SCREEN_WIDTH // 2, 280 + i * 60)
-                ))
+            SCREEN.blit(help_text, (650, 680))
 
         # LEVEL 2
         elif current_menu == "level2":
@@ -1060,9 +1130,38 @@ def start_menu():
 
                 # SHOP CONTROLS
                 elif current_menu == "shop":
-
-                    if event.key == pygame.K_ESCAPE:
+                    selected_hat = None
+                    if event.key == pygame.K_1:
+                        selected_hat = 0
+                        
+                    elif event.key == pygame.K_2:
+                        selected_hat = 1 
+                        
+                    elif event.key == pygame.K_3:
+                        selected_hat = 2 
+                        
+                    elif event.key == pygame.K_4:
+                        selected_hat = 3
+                        
+                    elif event.key == pygame.K_ESCAPE:
                         current_menu = "main"
+                        
+                    elif event.key == pygame.K_p:
+                        if selected_hat is not None:
+                            selected = hats[selected_hat]
+                        
+                            if selected["id"] not in owned_hats:
+                                if coins >= selected["price"]:
+                                    coins -= selected["price"]
+                                    owned_hats.add(selected["id"])
+                                
+                    elif event.key == pygame.K_e:
+                        if selected_hat is not None:
+                            selected = hats[selected_hat]
+
+                            if selected["id"] in owned_hats:
+                                hat = selected["id"]
+                        
 
                 # LEVEL 2 CONTROLS
                 elif current_menu == "level2":

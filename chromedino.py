@@ -393,9 +393,8 @@ def main():
             SCREEN.blit(BG, (image_width + x_pos_bg, y_pos_bg))
             x_pos_bg = 0
         x_pos_bg -= game_speed
-#i don't really know what this does but i think maybe it
 #scrolls the background graphics by so it looks like 
-#the dino is running. can someone confirm? (es)
+#the dino is running. (es)
     def unpause():
         nonlocal pause, run
         pause = False
