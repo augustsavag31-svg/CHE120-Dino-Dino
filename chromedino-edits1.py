@@ -880,9 +880,8 @@ def start_menu():
     font = pygame.font.Font("freesansbold.ttf", 30)
     title_font = pygame.font.Font("freesansbold.ttf", 50)
 
-    # Create score file if it does not exist
-    if not os.path.exists("score.txt"):
-        with open("score.txt", "w") as f:
+    #resets the high score whenever the application is opened (AJ)
+    with open("score.txt", "w") as f:
             f.write("0\n")
 
     # Save score and calculate high score
