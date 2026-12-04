@@ -72,7 +72,7 @@ hats = [
 
 selected_hat = 0
 
-owned_hats = {"fed"}
+owned_hats = set()
 
 #CHANGE 
 #conditionally loads images for goose level, if not in level one, will show dino sprites (as)
@@ -144,10 +144,10 @@ def load_hat_sprites():
             RUNNING = [
             pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite1.png")).convert_alpha(), (87, 94)),
             pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite2.png")).convert_alpha(), (87, 94))]
-            JUMPING = pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_jump.png")).convert_alpha(), (87, 94)),
+            JUMPING = pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_jump.png")).convert_alpha(), (87, 94))
             DUCKING = [
             pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_duck1.png")).convert_alpha(), (118, 60)),
-            pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_duck1.png")).convert_alpha(), (118, 60))]
+            pygame.transform.scale(pygame.image.load(os.path.join("assets/Geese", "goose_sprite_duck2.png")).convert_alpha(), (118, 60))]
     else:
         RUNNING = [
         pygame.image.load(os.path.join("assets/Dino", "DinoRun1.png")),
