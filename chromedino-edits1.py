@@ -1041,7 +1041,7 @@ def start_menu():
                     elif item["id"] != hat:
                         action = "E - Equip"
                     else:
-                        action = "Equipped"
+                        action = "E - Unequip"
                     action_text = font.render(action, True, shop_text_color)
                     SCREEN.blit(action_text,(text_x, y+70))
                     
@@ -1166,10 +1166,12 @@ def start_menu():
                     elif event.key == pygame.K_e:
                         if selected_hat is not None:
                             selected = hats[selected_hat]
-
-                            if selected["id"] in owned_hats:
+                            if hat == selected["id"]:
+                                hat = "none"
+                                
+                            elif selected["id"] in owned_hats:
                                 hat = selected["id"]
-                                load_hat_sprites()
+                        load_hat_sprites()
 
                 # GAME OVER CONTROLS
                 elif current_menu == "death":
