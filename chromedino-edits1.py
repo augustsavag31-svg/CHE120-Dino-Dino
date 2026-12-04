@@ -950,9 +950,13 @@ def start_menu():
 
         # SHOP (as)
         elif current_menu == "shop":
-
+            shop_text_color = (0, 0, 0)
             title = title_font.render("W-STORE", True, FONT_COLOR)
             SCREEN.blit(title, title.get_rect(center=(SCREEN_WIDTH // 2, 60)))
+            
+            #pygame.draw.rect(SCREEN,(255, 255, 255),(60, 100, 980, 300))
+            
+            #pygame.draw.rect(SCREEN,FONT_COLOR,(60, 100, 980, 300),2)
             
             positions = [
                 (140,120), #Fedora
@@ -964,7 +968,8 @@ def start_menu():
             for i, item in enumerate(hats):
                 
                 x,y = positions[i]
-                
+                pygame.draw.rect(SCREEN,(240, 240, 240),(x-15, y-15, 360, 125))
+                pygame.draw.rect(SCREEN,shop_text_color,(x-15, y-15, 360, 125),2)
                 #highlight selected hat
                 
                 if selected_hat == i:
@@ -976,11 +981,11 @@ def start_menu():
                 text_x = x + item["image"].get_width() + 20
                 
                 #hat name
-                name_text = font.render(item["name"], True, FONT_COLOR)
+                name_text = font.render(f"[{i+1}] {item['name']}", True, shop_text_color)
                 SCREEN.blit(name_text,(text_x, y))
                 
                 #price
-                price_text = font.render( f"Price: {item['price']}", True, FONT_COLOR)
+                price_text = font.render( f"Price: {item['price']}", True, shop_text_color)
                 SCREEN.blit(price_text,(text_x, y+35))
                 
                 #action text only on selected hat
@@ -991,13 +996,13 @@ def start_menu():
                         action = "E - Equip"
                     else:
                         action = "Equipped"
-                    action_text = font.render(action, True, FONT_COLOR)
+                    action_text = font.render(action, True, shop_text_color)
                     SCREEN.blit(action_text,(text_x, y+70))
                     
             #Right side
             pygame.draw.rect(SCREEN, FONT_COLOR, (275,440,550,150), 2)
             current_title = font.render("CURRENT HAT", True, FONT_COLOR)
-            SCREEN.blit(current_title, (430,480))
+            SCREEN.blit(current_title, (470,480))
             current_hat = None
             
             for item in hats:
@@ -1005,7 +1010,7 @@ def start_menu():
                     current_hat = item
                     break
             if current_hat is not None:
-                SCREEN.blit(current_hat["image"], (290,465))
+                SCREEN.blit(current_hat["image"], (300,465))
                 current_name = font.render(current_hat["name"], True, FONT_COLOR)
                 SCREEN.blit(current_name, (470,515))
                 
