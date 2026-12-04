@@ -31,6 +31,14 @@ pygame.init()
 #LEVEL
 level = 1
 
+# CHANGE
+# Level 1 keeps the smaller collision boxes.
+# Level 2 uses the full original sprite-sized collision boxes. (SR)
+def collision_box(rect, shrink_x, shrink_y):
+    if level == 1:
+        return rect.inflate(shrink_x, shrink_y)
+    return rect.copy()
+
 #COINS
 coins = 100
 
@@ -233,8 +241,11 @@ class Dinosaur:
         
         #CHANGE
         self.dino_rect_ = self.image.get_rect() #temporary place holder/rectangle around the sprite (as)
-        self.dino_rect = self.dino_rect_.inflate(-60,-30) #decrease the size of the dinosaurs rectangle to
+        #self.dino_rect = self.dino_rect_.inflate(-60,-30) #decrease the size of the dinosaurs rectangle to
         #improve the visuals of collisions (as)
+        self.dino_rect = collision_box(self.dino_rect_, -60, -30)
+        self.dino_rect.center = self.dino_rect_.center
+        #CHANGE: now collisions depend on collision box  and aligns with sprite
         
         #set the position equal to the dinosaur's initial position on the screen (as)
         self.dino_rect.x = self.X_POS
@@ -306,7 +317,9 @@ class Dinosaur:
         self.dino_rect_.x = self.X_POS #define x and y positions (as)
         self.dino_rect_.y = self.Y_POS_DUCK
 
-        self.dino_rect = self.dino_rect_.inflate(-60, -50) #deflate rectangle for better appearance of collisions (as)
+        #self.dino_rect = self.dino_rect_.inflate(-60, -50) #deflate rectangle for better appearance of collisions (as)
+        self.dino_rect = collision_box(self.dino_rect_, -60, -30)
+        #CHANGE - depends on collision box for level 
         self.dino_rect.center = self.dino_rect_.center #center new rectangle (as)
 
         #self.dino_rect = temp_rect.inflate(-60, -50)
@@ -333,7 +346,9 @@ class Dinosaur:
         self.dino_rect_.x = self.X_POS #set position (as)
         self.dino_rect_.y = self.Y_POS
 
-        self.dino_rect = self.dino_rect_.inflate(-60, -30) #deflate and center smaller rectangle for collisions(as)
+        #self.dino_rect = self.dino_rect_.inflate(-60, -30) #deflate and center smaller rectangle for collisions(as)
+        self.dino_rect = collision_box(self.dino_rect_, -60, -30)
+        #CHANGE - Adjusts for new level function, now depends on collision_box
         self.dino_rect.center = self.dino_rect_.center
         
         #OLD CODE
@@ -434,7 +449,9 @@ class Obstacle:
         self.rect_ = self.image[self.type].get_rect()
         self.rect_.x = SCREEN_WIDTH
 
-        self.rect = self.rect_.inflate(-50, -20)
+        #self.rect = self.rect_.inflate(-50, -20)
+        self.rect = collision_box(self.rect_, -50, -20)
+        #Change - dependent on collision box for level definition
         self.rect.center = self.rect_.center
         
         
@@ -451,7 +468,9 @@ class Obstacle:
             #obstacles.pop() 
         self.rect_.x -= game_speed
 
-        self.rect = self.rect_.inflate(-50, -20) #CHANGE: create and center smaller rect for collisions (as)
+        #self.rect = self.rect_.inflate(-50, -20) #CHANGE: create and center smaller rect for collisions (as)
+        self.rect = collision_box(self.rect_, -50, -20)
+        #Change - dependent on collision box for level definition
         self.rect.center = self.rect_.center
 
         if self.rect_.x < -self.rect_.width:
@@ -478,7 +497,9 @@ class SmallCactus(Obstacle):
         #CHANGES (as)
         self.rect_.y = 340
 
-        self.rect = self.rect_.inflate(-50, -20) #create smaller rect for collisions (as)
+        #self.rect = self.rect_.inflate(-50, -20) #create smaller rect for collisions (as)
+        self.rect = collision_box(self.rect_, -50, -20)
+        #Change - dependent on collision box for level definition
         self.rect.center = self.rect_.center #center rect (as)
         
         #Used to test rects
@@ -496,7 +517,9 @@ class LargeCactus(Obstacle):
         #CHANGES
         self.rect_.y = 315
         
-        self.rect = self.rect_.inflate(-50, -20) #create smaller rect for collisions (as)
+        #self.rect = self.rect_.inflate(-50, -20) #create smaller rect for collisions (as)
+        self.rect = collision_box(self.rect_, -50, -20)
+        #Change - dependent on collision box for level definition
         self.rect.center = self.rect_.center #center rect (as)
         
         #Used to test rects
@@ -517,7 +540,9 @@ class Bird(Obstacle):
         #randomly choosesone of three heights for the bird (AJ)
         
         #CHANGES (as)
-        self.rect = self.rect_.inflate(-50, -20) #deflates the rect so collision are better (as)
+        #self.rect = self.rect_.inflate(-50, -20) #deflates the rect so collision are better (as)
+        self.rect = collision_box(self.rect_, -50, -20)
+        #Change - dependent on collision box for level definition
         self.rect.center = self.rect_.center #center rect (as)
         
         self.index = 0 
@@ -528,7 +553,7 @@ class Bird(Obstacle):
         if self.index >= 9:
             self.index = 0
         #resets the counter so the animstion can repeat
-        SCREEN.blit(self.image[self.index // 5], self.rect) 
+        SCREEN.blit(self.image[self.index // 5], self.rect_)
         #switches between bird images to create flying animation effect
         self.index += 1
         #increases the counter to continue the animation
@@ -575,8 +600,12 @@ class Coin(Obstacle):
 #new local variable
 #the global variable can also be modified
 
-def main():
-    global game_speed, x_pos_bg, y_pos_bg, points, obstacles, coins
+def main(selected_level):
+    
+    global game_speed, x_pos_bg, y_pos_bg, points, obstacles, coins, level
+
+    #CHANGE: Set the selected level before loading the sprites.
+    level = selected_level
     
     load_hat_sprites()
     
@@ -620,10 +649,12 @@ def main():
         SCREEN.blit(text, textRect)
         
         #displaying coin score (just took code from above)
-        coin_text = font.render("Coins: " + str(coins), True, FONT_COLOR)
-        coin_rect = coin_text.get_rect()
-        coin_rect.center = (1000, 60)
-        SCREEN.blit(coin_text, coin_rect)
+        # CHANGE: Only display the coin counter in Level 1. (SR)
+        if level == 1:
+            coin_text = font.render("Coins: " + str(coins), True, FONT_COLOR)
+            coin_rect = coin_text.get_rect()
+            coin_rect.center = (1000, 60)
+            SCREEN.blit(coin_text, coin_rect)
 
     def background():
         global x_pos_bg, y_pos_bg
@@ -691,16 +722,30 @@ def main():
         player.draw(SCREEN)
         player.update(userInput)
 
+        # CHANGE: Generate obstacles according to the selected level.
         if len(obstacles) == 0:
-            if random.randint(0, 2) == 0:
-                obstacles.append(SmallCactus(SMALL_CACTUS))
-            elif random.randint(0, 2) == 1:
-                obstacles.append(LargeCactus(LARGE_CACTUS))
-            elif random.randint(0, 2) == 2:
-                obstacles.append(Bird(BIRD))
-                #generates a coin if no other obstacle is generated
+        
+            # Level 1 keeps the original Goose obstacle-generation system.
+            if level == 1:
+                if random.randint(0, 2) == 0:
+                    obstacles.append(SmallCactus(SMALL_CACTUS))
+                elif random.randint(0, 2) == 1:
+                    obstacles.append(LargeCactus(LARGE_CACTUS))
+                elif random.randint(0, 2) == 2:
+                    obstacles.append(Bird(BIRD))
+                else:
+                    obstacles.append(Coin(COIN))
+        
+            # Level 2 only generates the original Dino obstacles.
             else:
-                obstacles.append(Coin(COIN))
+                obstacle_type = random.randint(0, 2)
+        
+                if obstacle_type == 0:
+                    obstacles.append(SmallCactus(SMALL_CACTUS))
+                elif obstacle_type == 1:
+                    obstacles.append(LargeCactus(LARGE_CACTUS))
+                else:
+                    obstacles.append(Bird(BIRD))
                 
         
         #adds random obstacles when there are none i think (es)
@@ -722,7 +767,8 @@ def main():
             if player.dino_rect.colliderect(obstacle.rect):
 
                 #checks if the object is a coin (AJ)
-                if isinstance(obstacle, Coin):
+                # CHANGE: Only collect coins in Level 1. (SR)
+                if level == 1 and isinstance(obstacle, Coin):
                     coins += 1
                     obstacles.remove(obstacle)
                     print("Coins:", coins)
@@ -1023,24 +1069,6 @@ def start_menu():
 
             SCREEN.blit(help_text, (850, 550))
 
-        # LEVEL 2
-        elif current_menu == "level2":
-
-            title = title_font.render("LEVEL 2", True, FONT_COLOR)
-            SCREEN.blit(title, title.get_rect(
-                center=(SCREEN_WIDTH // 2, 150)
-            ))
-
-            options = [
-                "Coming Soon!",
-                "Press ESC to Go Back"
-            ]
-
-            for i in range(len(options)):
-                text = font.render(options[i], True, FONT_COLOR)
-                SCREEN.blit(text, text.get_rect(
-                    center=(SCREEN_WIDTH // 2, 280 + i * 60)
-                ))
 
         # GAME OVER
         elif current_menu == "death":
@@ -1065,7 +1093,7 @@ def start_menu():
 
         pygame.display.update()
 
-        # KEYBOARD INPUT - MAINLY PLACEHOLDERS 
+        # KEYBOARD INPUT
         for event in pygame.event.get():
 
             if event.type == pygame.QUIT:
@@ -1078,7 +1106,7 @@ def start_menu():
                 if current_menu == "main":
 
                     if event.key == pygame.K_1:
-                        if main():
+                        if main(1):
                             highscore = save_score()
                             current_menu = "death"
 
@@ -1096,43 +1124,45 @@ def start_menu():
                 elif current_menu == "levels":
 
                     if event.key == pygame.K_1:
-                        if main():
+                        if main(1):
                             highscore = save_score()
                             current_menu = "death"
 
                     elif event.key == pygame.K_2:
-                        current_menu = "level2"
+                        if main(2):
+                            highscore = save_score()
+                            current_menu = "death"
 
                     elif event.key == pygame.K_ESCAPE:
                         current_menu = "main"
 
                 # SHOP CONTROLS
                 elif current_menu == "shop":
-                
+
                     if event.key == pygame.K_1:
                         selected_hat = 0
-                        
+
                     elif event.key == pygame.K_2:
-                        selected_hat = 1 
-                        
+                        selected_hat = 1
+
                     elif event.key == pygame.K_3:
-                        selected_hat = 2 
-                        
+                        selected_hat = 2
+
                     elif event.key == pygame.K_4:
                         selected_hat = 3
-                        
+
                     elif event.key == pygame.K_ESCAPE:
                         current_menu = "main"
-                        
+
                     elif event.key == pygame.K_p:
                         if selected_hat is not None:
                             selected = hats[selected_hat]
-                        
+
                             if selected["id"] not in owned_hats:
                                 if coins >= selected["price"]:
                                     coins -= selected["price"]
                                     owned_hats.add(selected["id"])
-                                
+
                     elif event.key == pygame.K_e:
                         if selected_hat is not None:
                             selected = hats[selected_hat]
@@ -1141,17 +1171,11 @@ def start_menu():
                                 hat = selected["id"]
                                 load_hat_sprites()
 
-                # LEVEL 2 CONTROLS
-                elif current_menu == "level2":
-
-                    if event.key == pygame.K_ESCAPE:
-                        current_menu = "levels"
-
                 # GAME OVER CONTROLS
                 elif current_menu == "death":
 
                     if event.key == pygame.K_r:
-                        if main():
+                        if main(level):
                             highscore = save_score()
                             current_menu = "death"
                         else:
