@@ -40,7 +40,7 @@ def collision_box(rect, shrink_x, shrink_y):
     return rect.copy()
 
 #COINS
-coins = 100
+coins = 0
 
 #this defines the game windows size in pixels, defining this as a constant makes it easy
 #to resize the game, if necessary (as)
@@ -915,6 +915,7 @@ def start_menu():
     global hats
     global hat
     global selected_hat
+    global level
     selected_hat = None
     
     load_hat_sprites()
@@ -1106,7 +1107,7 @@ def start_menu():
                 if current_menu == "main":
 
                     if event.key == pygame.K_1:
-                        if main(1):
+                        if main(level):
                             highscore = save_score()
                             current_menu = "death"
 
